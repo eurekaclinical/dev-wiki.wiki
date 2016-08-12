@@ -6,6 +6,8 @@ As a DBA user, execute:
 SELECT USED_UBLK FROM V$TRANSACTION;
 ```
 
+You can repeatedly execute this statement to watch the number slowly go down for large rollbacks.
+
 # Diff two tables with identical columns
 
 ## Oracle
