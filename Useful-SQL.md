@@ -44,3 +44,28 @@ BEGIN
   END LOOP;
 END;
 ```
+
+# Grant SELECT privileges to an entire schema
+
+## Oracle
+For tables:
+```
+declare
+	cursor c1 is select table_name from user_tables;
+begin
+	for c in c1 loop
+	    execute immediate 'GRANT SELECT ON '||c.table_name||' TO <USERNAME>';
+	end loop;
+end;
+```
+
+For views:
+```
+declare
+	cursor c1 is select view_name from user_views;
+begin
+	for c in c1 loop
+	    execute immediate 'GRANT SELECT ON '||c.view_name||' TO <USERNAME>';
+	end loop;
+end;
+```
