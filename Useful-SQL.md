@@ -48,6 +48,7 @@ END;
 # Grant SELECT privileges to an entire schema
 
 ## Oracle
+Login to the schema of interest before executing the following.
 For tables:
 ```
 declare
