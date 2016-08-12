@@ -1,4 +1,4 @@
-# Track rollback progress:
+# Track rollback progress
 
 ## Oracle
 As a DBA user, execute:
