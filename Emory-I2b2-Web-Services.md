@@ -62,7 +62,7 @@ Extract the `<password>...</password>` line out of the XML response, and use it 
 
 #Executing a query
 
-Similarly, create an XML file the contents below, inserting your password line where indicated:
+Similarly, create an XML file with the contents below, inserting your password line where indicated:
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <ns6:request xmlns:ns4="http://www.i2b2.org/xsd/cell/crc/psm/1.1/"
