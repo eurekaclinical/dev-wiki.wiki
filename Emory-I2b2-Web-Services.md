@@ -1,3 +1,5 @@
+Note the i2b2-client project (https://github.com/eurekaclinical/i2b2-client) wraps the web services interface described below in Java.
+
 #Authentication
 To authenticate for using Emory i2b2 web services, first request an i2b2 web services password. Your username will be your NetId, but your password will be separate. Once you have a password, then you are ready to begin.
 
