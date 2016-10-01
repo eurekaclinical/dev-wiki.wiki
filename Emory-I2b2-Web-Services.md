@@ -1,8 +1,7 @@
 #Authentication
-To authenticate for using the Emory I2b2 project, do the following:
+To authenticate for using the Emory I2b2 project, first request an i2b2 web services password. This will be separate from your Emory NetID password. Once you have a password, then you are ready to begin.
 
-* Request an i2b2 web services password. This will be separate from your Emory NetID password.
-* Create an XML file with the following and put your own i2b2 username and password in the corresponding tags:
+The first step is to create an XML file with the following and put your own i2b2 username and password in the corresponding tags:
 ```
 <i2b2:request xmlns:i2b2="http://www.i2b2.org/xsd/hive/msg/1.1/" xmlns:pm="http://www.i2b2.org/xsd/cell/pm/1.1/">
   <message_header>
@@ -54,14 +53,12 @@ To authenticate for using the Emory I2b2 project, do the following:
   </message_body>
 </i2b2:request>
 ```
-Change the facility name, application name and application version appropriately.
-
-* Execute the following in the Terminal (assumes Linux or Mac OS X):
+Change the facility name, application name and application version appropriately. Then, execute the following in the Terminal (assumes Linux or Mac OS X):
 ```
 curl -X POST -d @<filename> https://i2b2.emory.edu/i2b2/webclient/index.php
 ```
 
-* Fish the `<password>...</password>` line out of the XML response, and use it to run queries.
+* Extract the `<password>...</password>` line out of the XML response, and use it to run queries.
 
 #Executing a query
 
