@@ -92,7 +92,7 @@ Similarly, create an XML file the contents below, inserting your password line w
     </receiving_facility>
     <security>
       <domain>Emory</domain>
-      <username>arpost</username>
+      <username>your username</username>
       the password line from above
     </security>
     <message_type>
