@@ -54,6 +54,8 @@ To authenticate for using the Emory I2b2 project, do the following:
   </message_body>
 </i2b2:request>
 ```
+Change the facility name, application name and application version appropriately.
+
 * Execute the following in the Terminal (assumes Linux or Mac OS X):
 ```
 curl -X POST -d @<filename> https://i2b2.emory.edu/i2b2/webclient/index.php
