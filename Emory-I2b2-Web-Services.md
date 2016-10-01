@@ -174,7 +174,11 @@ You will get back an XML message like the following:
 </ns2:response>
 ```
 
-* Fish the `<password>...</password>` line out of the XML response, and use it to execute queries such as the following:
+* Fish the `<password>...</password>` line out of the XML response, and use it to run queries.
+
+#Executing a query
+
+Similarly, create an XML file the contents below, inserting your password line where indicated:
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <ns6:request xmlns:ns4="http://www.i2b2.org/xsd/cell/crc/psm/1.1/"
@@ -261,4 +265,8 @@ You will get back an XML message like the following:
     </ns4:request>
   </message_body>
 </ns6:request>
+```
+Then execute the following command:
+```
+curl -X POST -d @i2b2_query.xml https://i2b2.emory.edu/i2b2/webclient/index.php
 ```
