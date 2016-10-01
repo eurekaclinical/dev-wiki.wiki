@@ -270,3 +270,4 @@ Then execute the following command:
 ```
 curl -X POST -d @i2b2_query.xml https://i2b2.emory.edu/i2b2/webclient/index.php
 ```
+You will get an XML response after the query has finished executing with the count in the set_size tag. If the query runs too long, you may get a message back indicating that the query has been moved to a background queue.
