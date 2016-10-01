@@ -133,13 +133,7 @@ Similarly, create an XML file the contents below, inserting your password line w
           <panel_timing>ANY</panel_timing>
           <total_item_occurrences>1</total_item_occurrences>
           <item>
-            <hlevel>3</hlevel>
-            <item_name>Male</item_name>
             <item_key>\\i2b2_DEMO_ACT\ACT\Demographics\Sex\Male\</item_key>
-            <tooltip>Demographic \ Sex \ Male</tooltip>
-            <class>ENC</class>
-            <item_icon>LA</item_icon>
-            <item_is_synonym>false</item_is_synonym>
           </item>
         </panel>
       </query_definition>
