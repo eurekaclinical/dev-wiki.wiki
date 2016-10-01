@@ -1,5 +1,5 @@
 #Authentication
-To authenticate for using the Emory I2b2 project, first request an i2b2 web services password. This will be separate from your Emory NetID password. Once you have a password, then you are ready to begin.
+To authenticate for using Emory i2b2 web services, first request an i2b2 web services password. Your username will be your NetId, but your password will be separate. Once you have a password, then you are ready to begin.
 
 The first step is to create an XML file with the following and put your own i2b2 username and password in the corresponding tags:
 ```
