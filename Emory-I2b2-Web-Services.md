@@ -58,7 +58,7 @@ Change the facility name, application name and application version appropriately
 curl -X POST -d @<filename> https://i2b2.emory.edu/i2b2/webclient/index.php
 ```
 
-* Extract the `<password>...</password>` line out of the XML response, and use it to run queries.
+Extract the `<password>...</password>` line out of the XML response, and use it to run queries.
 
 #Executing a query
 
