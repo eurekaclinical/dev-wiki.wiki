@@ -11,11 +11,11 @@ The first step is to create an XML file with the following and put your own i2b2
     <i2b2_version_compatible>1.1</i2b2_version_compatible>
     <hl7_version_compatible>2.4</hl7_version_compatible>
     <sending_application>
-      <application_name>i2b2 Project Management</application_name>
-      <application_version>1.1</application_version>
+      <application_name>Your application's name</application_name>
+      <application_version>Your application's version</application_version>
     </sending_application>
     <sending_facility>
-      <facility_name>i2b2 Hive</facility_name>
+      <facility_name>Your facility</facility_name>
     </sending_facility>
     <receiving_application>
       <application_name>Project Management Cell</application_name>
@@ -77,11 +77,11 @@ Similarly, create an XML file the contents below, inserting your password line w
       <redirect_url>http://i2b2srvsprod1:9090/i2b2/services/QueryToolService/request</redirect_url>
     </proxy>		
     <sending_application>
-      <application_name>i2b2_QueryTool</application_name>
-      <application_version>1.6</application_version>
+      <application_name>Your application's name</application_name>
+      <application_version>Your application's version</application_version>
     </sending_application>
     <sending_facility>
-      <facility_name>PHS</facility_name>
+      <facility_name>Your facility</facility_name>
     </sending_facility>
     <receiving_application>
       <application_name>i2b2_DataRepositoryCell</application_name>
