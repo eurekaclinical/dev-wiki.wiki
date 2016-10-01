@@ -239,7 +239,7 @@ Similarly, create an XML file the contents below, inserting your password line w
     </ns4:psmheader>
     <ns4:request xsi:type="ns4:query_definition_requestType" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
       <query_definition>
-        <query_name>Male@23:47:42</query_name>
+        <query_name>Give the query a name</query_name>
         <query_timing>ANY</query_timing>
         <specificity_scale>0</specificity_scale>
         <panel>
