@@ -57,7 +57,7 @@ The first step is to create an XML file with the following and put your own i2b2
 ```
 Change the facility name, application name and application version appropriately. Then, execute the following in the Terminal (assumes Linux or Mac OS X):
 ```
-curl -X POST -d @<filename> https://i2b2.emory.edu/i2b2/webclient/index.php
+curl -X POST -d @<filename> https://i2b2webprod1.cc.emory.edu/i2b2/webclient/index.php
 ```
 
 Extract the `<password>...</password>` line out of the XML response, and use it to run queries.
@@ -148,6 +148,6 @@ Similarly, create an XML file with the contents below, inserting your password l
 ```
 Then execute the following command:
 ```
-curl -X POST -d @i2b2_query.xml https://i2b2.emory.edu/i2b2/webclient/index.php
+curl -X POST -d @i2b2_query.xml https://i2b2webprod1.cc.emory.edu/i2b2/webclient/index.php
 ```
 You will get an XML response after the query has finished executing with the count in the set_size tag. If the query runs too long, you will get a message back indicating that the query has been moved to a background queue.
