@@ -73,7 +73,7 @@ begin
 end;
 ```
 
-# Calculate the size of a tablespace
+# Calculate the size of the tablespaces used by a schema
 ## Oracle
 ```
 SELECT USED.TABLESPACE_NAME,
