@@ -1,4 +1,4 @@
-On CentOS, server jobs that must run as root at an exact time every day/week/month should be run using cron and configured by adding a file to the /etc/cron.d directory. Cron is usually installed by default.
+On CentOS, server jobs that must run as root at an exact time every day/week/month should be run using cron and configured by adding a file to the /etc/cron.d directory that invokes a script. Cron is usually installed by default.
 
 For one or more jobs, create a file in /etc/cron.d that is owned by root, is in the root group, and has 0600 permissions. The name of the file does not matter. The file should contain one line per job, following the format below:
 
