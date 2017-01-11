@@ -14,7 +14,7 @@ For one or more jobs, create a file in /etc/cron.d that is owned by root and has
 30 3 * * mon root /usr/local/sbin/my-job.sh
 ```
 
-The contents of /etc/cron.d are parsed by cron automatically, once a minute.
+The contents of /etc/cron.d are parsed by cron automatically, once a minute. Nothing further needs to be done for cron to pick up the new job.
 
 Then, create a shell script in /usr/local/sbin that runs the job. The script should have 0700 permissions.
 
