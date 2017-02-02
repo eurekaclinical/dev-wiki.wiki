@@ -1,1 +1,5 @@
-#Code editor
+#Code editor recommendations
+* We do not require any particular code editor, but we have the most experience with NetBeans and IntelliJ. They both tend to work well with larger maven projects. While we do not store editor/IDE-specific configuration files in GitHub, we can provide help with how to configure NetBeans and IntelliJ.
+
+#Code formatting requirements
+* Configure indentation in your code editor to convert tabs to spaces. The one exception is the eureka project, which for historical reasons uses tabs for indentation.
