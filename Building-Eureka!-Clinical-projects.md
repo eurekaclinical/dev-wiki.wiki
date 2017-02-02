@@ -1,3 +1,9 @@
+#Prerequisites
+* Oracle Java 1.8. In theory, OpenJDK 1.8 should also work, but we don't test on it.
+* Maven 3.2.5 or greater.
+* An internet connection.
+* An Oracle.com developer account.
+
 #Troubleshooting
 
 ##PKIX path building failed error
