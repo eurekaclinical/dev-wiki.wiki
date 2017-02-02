@@ -1,6 +1,6 @@
 #Prerequisites
-* Mac or Linux with 8GB of RAM or higher. 16GB is preferred.
-* Oracle Java 1.8. In theory, OpenJDK 1.8 should also work, but we don't test on it.
+* Mac or Linux with 8GB of RAM or higher. 16GB is preferred. Windows may work too, but we do not develop on it.
+* Oracle Java 1.8. In theory, OpenJDK 1.8 should also work, but we do not test on it.
 * Maven 3.2.5 or greater.
 * An internet connection.
 * An Oracle.com developer account.
