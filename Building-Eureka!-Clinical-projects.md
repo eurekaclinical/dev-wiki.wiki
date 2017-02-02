@@ -5,9 +5,6 @@
 * An internet connection.
 * An Oracle.com developer account.
 
-#Code editor recommendations
-* We do not require any particular code editor, but we have the most experience with NetBeans and IntelliJ. They both tend to work well with larger maven projects. While we do not store editor/IDE-specific configuration files in GitHub, we can provide help with how to configure NetBeans and IntelliJ.
-
 #One-time configuration
 * Set the Java heap size for maven to 4GB. In your `$HOME/.bash_profile`, add the following line:
 ```
