@@ -44,7 +44,7 @@ Open a new terminal window for the change to take effect. If you are trying to b
 From a terminal, in the project directory, run `mvn clean install`. After simple file edits that do not involve adding or removing files, you can usually get away with running `mvn install` instead.
 
 #Testing
-Aside from the usual unit tests, we support running many of the projects in an embedded tomcat for testing purposes. After building, the typical command to run is `mvn tomcat7:run -Ptomcat`. The service and or website will be available at https://localhost:8443. If you did not clean the project before building, you may have to delete the contents of `target/tomcat/webapps` before starting tomcat in order to see your changes.
+Aside from the usual unit tests, we support running many of the projects in an embedded tomcat for testing purposes. After building, the typical command to run is `mvn tomcat7:run -Ptomcat`. The service and or website will be available at https://localhost:8443, and logging will go to the console. If you did not clean the project before building, you may have to delete the contents of `target/tomcat/webapps` before starting tomcat in order for your changes to take effect.
 
 #Troubleshooting
 
