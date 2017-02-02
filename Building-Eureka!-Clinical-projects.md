@@ -1,8 +1,44 @@
 #Prerequisites
+* Machine with 8GB of RAM or higher.
 * Oracle Java 1.8. In theory, OpenJDK 1.8 should also work, but we don't test on it.
 * Maven 3.2.5 or greater.
 * An internet connection.
 * An Oracle.com developer account.
+
+#One-time configuration
+* Set the Java heap size for maven to 4GB. In your `$HOME/.bash_profile`, add the following line:
+```
+export MAVEN_OPTS='-Xmx4g -XX:MaxPermSize=128m'
+```
+Open a new terminal window for the change to take effect.
+* Configure the Oracle maven repository. In your `$HOME/.m2/settings.xml`, add the following with your Oracle.com username and password:
+```
+<servers>
+...
+        <server>
+            <id>maven.oracle.com</id>
+            <username>Oracle.com username</username>
+            <password>Oracle.com password</password>
+            <configuration>
+                <basicAuthScope>
+                    <host>ANY</host>
+                    <port>ANY</port>
+                    <realm>OAM 11g</realm>
+                </basicAuthScope>
+                <httpConfiguration>
+                    <all>
+                        <params>
+                            <property>
+                                <name>http.protocol.allow-circular-redirects</name>
+                                <value>%b,true</value>
+                            </property>
+                        </params>
+                    </all>
+                </httpConfiguration>
+            </configuration>
+        </server>
+</servers>
+```
 
 #Troubleshooting
 
