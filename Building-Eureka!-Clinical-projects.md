@@ -10,7 +10,7 @@
 ```
 export MAVEN_OPTS='-Xmx4g -XX:MaxPermSize=128m'
 ```
-Open a new terminal window for the change to take effect.
+Open a new terminal window for the change to take effect. If you are trying to build from within an IDE, and you get out of memory exceptions, the IDE may not pick up the environment variables from your profile, and you may need to configure the max heap size using the IDE's own configuration mechanism. For Windows, the control panel supports setting environment variables.
 * Configure the Oracle maven repository. In your `$HOME/.m2/settings.xml`, add the following with your Oracle.com username and password:
 ```
 <servers>
