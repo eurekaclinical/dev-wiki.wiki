@@ -1,1 +1,1 @@
-This links contains all the documents for UI
+This page contains all links to the documents for UI
