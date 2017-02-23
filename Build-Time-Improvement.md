@@ -1,7 +1,10 @@
-## * Remove bower_install from frontend-maven-plugin in pom.xml file
-* reason: we do not use bower in our project anymore, so we do not need to download bower. Use cdn as source to download as can see in index.html file
+## * Remove bower from our project completely. Including index.html, package.json, gulpfile.js files etc.
+* reason: we decide not to use bower in our project anymore, because it takes a lot of time to download all bower components. we use cdn as source in index.html to download what we need instead
 
-## * Remove Karma from gulpfile.js and package.js as test suite
+## * Remove bower_install from frontend-maven-plugin in pom.xml file
+* reason: we do not use bower in our project anymore, so we do not need to download its components. 
+
+## * Remove Karma from gulpfile.js and package.json as test suite
 * reason(why we can, and we should do this):
 
 ## * Remove phantomJS from gulpfile.js (Jason I did not find phantomJS from original gulpfile?)
