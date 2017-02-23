@@ -1,4 +1,4 @@
-## * Remove bower_install from frontend-maven-plugin
+## * Remove bower_install from frontend-maven-plugin in pom.xml file
 * reason: we do not use bower in our project anymore, so we do not need to download bower. Use cdn as source to download as can see in index.html file
 
 ## * Remove Karma from gulpfile.js and package.js as test suite
