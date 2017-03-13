@@ -18,14 +18,12 @@ If we need to display a large amount of data, for example, over 1000 rows, ng-ta
 <ul>
 <li>In the page where you are adding the grid add the below css snippet</li>
 <p>
-```
 <style>
 .myGrid {
     width: 800px;
     height: 250px;
   }
 </style>
-```
 </p>
 <li> I will eventually move this style to a global style sheet</li>
 </ul>
