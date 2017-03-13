@@ -32,7 +32,7 @@ If we need to display a large amount of data, for example, over 1000 rows, ng-ta
 <li>In the controller that is associated with the grid create 2 variables</li>
 <li>The first variable will be used to define the table columns and attributes.  For example:</li>
 <p>
-```
+
     vm.columnDefs = [{
             name: ' ', field: 'edit',
             cellTemplate: '<a href="${editUrl}" title="Edit">' +
@@ -43,12 +43,12 @@ If we need to display a large amount of data, for example, over 1000 rows, ng-ta
         { name: 'Descripton', field: 'description' },
         { name: 'Type', field: 'type' },
         { name: 'Created', field: 'created_at', enableCellEdit: false, cellFilter: 'date:"longDate"' }]
-```
+
 </p>
 <li> The above var columnDefs describes name of the column and field name which links to the data</li>
 <li> The second variable will be the data.</li>
 <p>
-```
+
   vm.testData = [
             {
                 'name': 'Vital1',
@@ -62,7 +62,7 @@ If we need to display a large amount of data, for example, over 1000 rows, ng-ta
                 'type': 'COHORT',
                 'created_at': 1486327831997
             }]
-```
+
 </p>
 <li>The above variable testData is how the data should be structured, an array of objects</li>
 </ul>
