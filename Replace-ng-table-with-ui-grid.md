@@ -24,7 +24,7 @@ If we need to display a large amount of data, for example, over 1000 rows, ng-ta
     width: 800px;
     height: 250px;
   }
-</style>"
+</style>
 ```
 </p>
 <li> I will eventually move this style to a global style sheet</li>
