@@ -73,9 +73,9 @@ If we need to display a large amount of data, for example, over 1000 rows, ng-ta
 <li>grid-options which will take the grid definition</li>
 <li>grid-data which will take the data to be displayed</li>
 <p>
-```
+
  <global-grid grid-options={{cohorts.columnDefs}} grid-data={{cohorts.testData}} class="grid"></global-grid>
-```
+
 </p>
 <li>Above you can see how the variables defined are passed to the directive</li>
 <li>You should be able to see the grid now</li>
