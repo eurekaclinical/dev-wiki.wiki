@@ -16,6 +16,13 @@ REST APIs that are protected by CAS are all on the `/api/protected/` path. REST 
 
 The noun of a Eureka! Clinical REST API is always plural. For example, an API that accesses user profile information would be called `/api/protected/users` not `/api/protected/user`.
 
+## Standard APIs
+Eureka! Clinical provides a set of standard capabilities that should always be implemented using the same REST APIs. They are:
+
+### User profiles
+
+### User roles
+
 ## Database schema specification
 The database schema that is used by the service is specified as a liquibase changelog file in XML format. In the compiled warfile, it is found at `WEB-INF/classes/dbmigration/changelog-master.xml`.
 
