@@ -41,7 +41,7 @@ The database schema that is used by the service is specified as a liquibase chan
 ## Data source name
 The data source name follows the convention `EurekaClinical<name>Service` using camel case.
 
-## Log file
+# Log file
 The log file name follows the convention `ec-<name>-<component>`, where `<name>` is the name of the service in all-lowercase, and `<component>` is `service` or `webapp`.
 
 For microservices that are specific to a deployment, you may replace the `ec` prefix with another prefix that describes the deployment, for example, the name of your organization.
