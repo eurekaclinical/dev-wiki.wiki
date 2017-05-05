@@ -1,6 +1,6 @@
 # Overview
 
-Microservices are split in up to four components, each a separate project:
+Eureka! Clinical microservices are split in up to four components, each a separate project:
 
 * `eurekaclinical-<name>-service`: the REST services that the microservice provides.
 * `eurekaclinical-<name>-webapp`: any user-facing web pages that the microservice provides, and a proxy servlet that provides access to the microservice's REST APIs.
