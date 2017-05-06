@@ -43,6 +43,9 @@ The data source name follows the convention `EurekaClinical<Name>Service` using 
 
 # The webapp
 
+## Proxying
+`/proxy-resource`
+
 ## Logging in
 `/protected/login`
 
