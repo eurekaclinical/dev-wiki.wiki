@@ -2,8 +2,8 @@
 
 We provide maven archetypes to build the two primary components of most Eureka! Clinical microservices, the webapp and the service. For details on how to use them, see the README.md file for the following projects:
 
-* Webapp archetype: eurekaclinical/eurekaclinical-webapp-archetype
-* Service archetype: eurekaclinical/eurekaclinical-service-archetype
+* Webapp archetype: https://github.com/eurekaclinical/eurekaclinical-webapp-archetype
+* Service archetype: https://github.com/eurekaclinical/eurekaclinical-service-archetype
 
 Both will auto-create a project that follows the conventions described below.
 
