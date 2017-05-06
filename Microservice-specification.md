@@ -42,7 +42,19 @@ The database schema that is used by the service is specified as a liquibase chan
 The data source name follows the convention `EurekaClinical<Name>Service` using camel case.
 
 # The webapp
-TODO
+
+## Logging in
+`/protected/login`
+
+## Logging out
+`/logout`
+
+## Getting a session
+`/protected/get-session`
+
+## Destroying a session
+`/destroy-session`
+
 
 # Log file
 The log file name follows the convention `ec-<name>-<component>`, where `<name>` is the name of the service in all-lowercase, and `<component>` is `service` or `webapp`.
