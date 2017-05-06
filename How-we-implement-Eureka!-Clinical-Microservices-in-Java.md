@@ -92,3 +92,6 @@ The database schema that is used by the service is specified as a liquibase chan
                          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.3.xsd" 
                    logicalFilePath="changelog-master.xml">
 ```
+
+# Data source name
+The data source name follows the convention `EurekaClinical<Name>Service` using camel case.
