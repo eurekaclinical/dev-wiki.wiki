@@ -1,3 +1,12 @@
+# Quick start
+
+We provide maven archetypes to build the two primary components of most Eureka! Clinical microservices, the webapp and the service. For details on how to use them, see the README.md file for the following projects:
+
+* Webapp archetype: eurekaclinical/eurekaclinical-webapp-archetype
+* Service archetype: eurekaclinical/eurekaclinical-service-archetype
+
+Both will auto-create a project that follows the conventions described below.
+
 # Build system
 
 We use the maven build system and provide various dependencies and parent poms to simply setting up a project. We use it to deploy releases to Maven central, which our Ansible provisioning scripts uses during the installation process. Maven central places requirements on what must be in the pom (or one of its parent poms). The following pom will set everything up correctly:
