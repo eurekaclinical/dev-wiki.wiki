@@ -14,9 +14,6 @@ Eureka! Clinical provides a set of standard capabilities that should always be i
 
 ### User roles
 
-## Data source name
-The data source name follows the convention `EurekaClinical<Name>Service` using camel case.
-
 # The webapp
 
 ## Proxying
