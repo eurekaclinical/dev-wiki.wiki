@@ -11,6 +11,8 @@ Both will auto-create a project that follows the conventions described below.
 
 When creating a project, create two GitHub repositories in the eurekaclinical organization and in your own GitHub account. We call the former `upstream`, and we call the latter `origin`. The latter is mainly for you to backup your code changes that are not yet ready to contribute to the upstream repository.
 
+The latest changes go into the `master` branch of both repositories. Once there is a non-alpha, non-beta release, we create a `release-branch` branch that tracks changes to the release branch. We call the local tracking branch of upstream master `upstream-master`.
+
 # Build system
 
 We use the maven build system and provide various dependencies and parent poms to simply setting up a project. We use it to deploy releases to Maven central, which our Ansible provisioning scripts uses during the installation process. Maven central places requirements on what must be in the pom (or one of its parent poms). The following pom will set everything up correctly:
