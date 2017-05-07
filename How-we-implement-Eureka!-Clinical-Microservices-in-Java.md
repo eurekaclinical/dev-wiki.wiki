@@ -471,7 +471,7 @@ The database schema that is used by the service is specified as a liquibase chan
 
 # Persistence.xml
 
-Here is a sample `persistence.xml` file. Note that it specifies the data source name using the `EurekaClinical<Name>Service` convention with the service's name in camel case, it sets the `hibernate.id.new_generator_mappings` property to `true`, and it sets the `hibernate.hbm2ddl.auto` property to `auto`.
+Here is a `persistence.xml` template. Note that it specifies the data source name using the `EurekaClinical<Name>Service` convention with the service's name in camel case, it sets the `hibernate.id.new_generator_mappings` property to `true`, and it sets the `hibernate.hbm2ddl.auto` property to `auto`.
 
 ```
 <persistence version="2.0" 
