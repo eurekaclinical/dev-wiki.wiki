@@ -469,5 +469,29 @@ The database schema that is used by the service is specified as a liquibase chan
                    logicalFilePath="changelog-master.xml">
 ```
 
+# Persistence.xml
+
+```
+<persistence version="2.0" 
+        xmlns="http://java.sun.com/xml/ns/persistence" 
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+  <persistence-unit name="user-agreement-service-jpa-unit" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.ejb.HibernatePersistence</provider>
+    <non-jta-data-source>java:comp/env/jdbc/EurekaClinical<Name>Service</non-jta-data-source>
+    ...class tags go here
+    <properties>
+      <!-- Disable the second-level cache -->
+      <property name="hibernate.cache.provider_class" value="org.hibernate.cache.NoCacheProvider"/>
+      <property name="hibernate.hbm2ddl.auto" value="validate"/>
+      <!-- property name="hibernate.dialect" value="org.hibernate.dialect.Oracle10gDialect" / -->
+      <!-- Default is false for backwards compatibility. Should be used on all
+				new projects -->
+      <property name="hibernate.id.new_generator_mappings" value="true"/>
+    </properties>
+  </persistence-unit>
+</persistence>
+```
+
 # Data source name
 The data source name follows the convention `EurekaClinical<Name>Service` using camel case.
