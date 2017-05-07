@@ -264,7 +264,7 @@ This profile assumes that the following directories and files are in your projec
   * localhost.keystore: a java keystore containing a self-signed certificate for localhost.
   * localhost.truststore: a java trust store containing the self-signed certificate above.
 
-The following profile will do the same for an Eureka! Clinical webapp:
+The following profile will do the same for an Eureka! Clinical webapp (replace references to eurekaclinical-user-agreement-service with the artifact id of the service of interest):
 
 ```
         <profile>
