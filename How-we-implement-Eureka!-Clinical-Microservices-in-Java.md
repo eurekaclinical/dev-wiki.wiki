@@ -108,6 +108,25 @@ We use the maven build system and provide various dependencies and parent poms t
 
 Replace `<artifact id>` with the artifact id of the project. Note that we specify version numbers of dependencies as properties, which makes them easier to locate and change.
 
+# Java package structure
+
+New components should adopt the package name `org.eurekaclinical.<name>`. If the name has dashes, omit them in the package name.
+
+Guice should be configured in two classes in the `org.eurekaclinical.<name>.config` package:
+
+## AppModule.java
+This class extends `com.google.inject.AbstractModule`. It binds all injected classes and interfaces. 
+
+Typical webapps will bind the following at a minimum:
+
+* `org.eurekaclinical.common.comm.clients.RouterTable.class`: bind this interface to a webapp-specific implementation in order to specify how to route REST calls.
+* `org.eurekaclinical.standardapis.props.CasEurekaClinicalProperties.class`: extend this class in order to specify application properties for this webapp.
+
+Typical services will bind the following at a minimum:
+
+* `new TypeLiteral<UserDao<UserEntity>>() {}`: bind this instance of `com.google.inject.TypeLiteral<org.eurekaclinical.standardapis.dao.UserDao<UserEntity>` to a service-specific data access object for user information, where `UserEntity` should be the service specific user entity type.
+* `new TypeLiteral<UserDao<? extends org.eurekaclinical.standardapis.entity.UserEntity<? extends org.eurekaclinical.standardapis.entity.RoleEntity>>>() {}`: bind this insta
+
 # Testing
 
 The following maven profile will setup embedded tomcat to run an Eureka! Clinical service on your own computer with embedded tomcat and an h2 database:
