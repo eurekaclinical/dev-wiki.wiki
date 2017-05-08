@@ -28,11 +28,16 @@ The latest changes go into the `master` branch of both repositories. Once there 
 
 # Framework
 
-We do not use an off-the-shelf framework. Rather, we compose our own using the following major components:
-* Google Guice 3.0
-* Jersey 1.17.1
-* JPA 1.1
-* Hibernate 5.0.0GA1
+We do not use an off-the-shelf web application framework. Rather, we compose our own using the following major components:
+* Google Guice 3.0 (dependency injection)
+* Jersey 1.17.1 (REST)
+* Hibernate 5.0.6.Final (object-relational mapping)
+
+We also use the following standard APIs:
+* JPA 2.1 (Java Persistence)
+* Servlet API 3.0.1
+* JAX-RS 2.0.1 (Java API for RESTful Web Services)
+* JSR-330 (standard @Inject and @Provider annotations)
 
 # Build system
 
