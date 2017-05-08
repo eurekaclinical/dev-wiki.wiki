@@ -114,18 +114,37 @@ New components should adopt the package name `org.eurekaclinical.<name>`. If the
 
 Guice should be configured in two classes in the `org.eurekaclinical.<name>.config` package:
 
-## AppModule.java
-This class extends `com.google.inject.AbstractModule`. It binds all injected classes and interfaces. 
+## `com.google.inject.AbstractModule.java`
+This class binds all injected classes and interfaces. 
+
+### Webapp bindings
 
 Typical webapps will bind the following at a minimum:
 
-* `org.eurekaclinical.common.comm.clients.RouterTable.class`: bind this interface to a webapp-specific implementation in order to specify how to route REST calls.
-* `org.eurekaclinical.standardapis.props.CasEurekaClinicalProperties.class`: extend this class in order to specify application properties for this webapp.
+```
+import org.eurekaclinical.common.comm.clients.RouterTable;
+import org.eurekaclinical.standardapis.props.CasEurekaClinicalProperties;
+...
+public AppModule(<webapp application properties type> inProperties, <client for the corresponding service> inClient) {
+    this.properties = inProperties;
+    this.client = inClient;
+}
+...
+bind(RouterTable.class).to(<webapp-specific implementation of RouterTable.class); //for specifying how to route REST calls
+bind(CasEurekaClinicalProperties.class).toInstance(this.properties); //for specifying application properties
+bind(EurekaClinicalUserAgreementProxyClient.class).toInstance(this.client); //for calling the corresponding service
+```
 
 Typical services will bind the following at a minimum:
 
-* `new TypeLiteral<UserDao<UserEntity>>() {}`: bind this instance of `com.google.inject.TypeLiteral<org.eurekaclinical.standardapis.dao.UserDao<UserEntity>` to a service-specific data access object for user information, where `UserEntity` should be the service specific user entity type.
-* `new TypeLiteral<UserDao<? extends org.eurekaclinical.standardapis.entity.UserEntity<? extends org.eurekaclinical.standardapis.entity.RoleEntity>>>() {}`: bind this insta
+```
+import com.google.inject.TypeLiteral;
+import org.eurekaclinical.standardapis.dao.RoleDao;
+import org.eurekaclinical.standardapis.dao.UserDao;
+...
+bind(new TypeLiteral<UserDao<UserEntity>>() {}).to(<service-specific data access object for users>.class);
+bind(new TypeLiteral<UserDao<? extends org.eurekaclinical.standardapis.entity.UserEntity<? extends org.eurekaclinical.standardapis.entity.RoleEntity>>>() {}).to(<service-specific data access object for users>.class);
+bind(new TypeLiteral<RoleDao<RoleEntity>>() {}).to(<service-specific data access object for roles>.class);
 
 # Testing
 
