@@ -11,20 +11,22 @@ The noun of a Eureka! Clinical REST API is always plural. For example, an API th
 
 Eureka! Clinical REST resources accept and return envelope-free JSON. Here are some conventions to follow when constructing REST APIs for Eureka! Clinical:
 
-### Get all
+### GET all
 If there is nothing specified after the noun, then the REST API returns a list of all objects to which the user is authorized to see.
 
-### Get one
+### GET one
 REST APIs of the format `/noun/{number}`, where `{number}` is a number, return the object uniquely identified by that number, or a 404 status code if not found or if authorization failed.
 
-### Post one
+### POST one
 REST APIs of the format `/noun`, return a URI uniquely identifying by the created object. If successful, they return a 201 status code.
 
-### Put one
+### PUT one
+REST APIs of the format `/noun/{number}` updates the uniquely specified object. If successful, they return a 200 status code. If not found or if the user is not authorized, a 404 status code is returned.
 
-### Delete one
+### DELETE one
+REST APIs of the format `/noun/{number}` delete the uniquely specified object. If successful, they return a 200 status code. If not found or if the user is not authorized, a 404 status code is returned.
 
-### Get one by name
+### GET one by name
 REST APIs of the format `/noun/byname/{name}`, where `{name}` is a string, return the object uniquely identified by that name, or a 404 status code if not found or if authorization failed.
 
 ### Protecting an API
