@@ -20,8 +20,6 @@ Eureka! Clinical microservices are split in up to four components, each a separa
 * `eurekaclinical-<name>-common`: any common code that the webapp and the service projects share. `name` is the name of the microservice in all-lowercase, and `common` identifies the project as providing common code.
 * `eurekaclinical-<name>-client`: POJOs that correspond to the JSON objects that are specified by the REST APIs, and client classes that provide a simple way for Java programs to access the REST APIs provided by the microservice. `name` is the name of the microservice in all-lowercase, and `client` identifies the project as providing REST API clients and communication objects.
 
-For microservices that are specific to a deployment, you may replace the `eurekaclinical` prefix with another prefix that describes the deployment, for example, the name of your organization.
-
 # Version control
 We use GitHub for version control and code reviews, and to make our projects available to the public.
 
