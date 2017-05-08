@@ -1,4 +1,3 @@
-# Testing
 The following maven profile will setup embedded tomcat to run an Eureka! Clinical service on your own computer with embedded tomcat and an h2 database:
 
 ```
