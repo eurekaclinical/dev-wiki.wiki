@@ -641,7 +641,7 @@ Here is a template for the persistence unit specification file. Its path must be
 </persistence>
 ```
 
-# Log file
+# Logging
 For logging, we use SLF4J with the java.util.logging backend. Some dependent packages are hard-coded to use log4j for logging. As a result, we maintain 2 logging configuration files per component:
 
 ## `src/main/resources/logging.properties`
