@@ -7,18 +7,18 @@ We provide maven archetypes to build the two primary components of most Eureka! 
 
 Both will auto-create a project that follows the conventions described below.
 
-# Project structure
+# Microservice naming
+Microservices are named in all-lowercase with dashes between words. Infrastructural microservices begin with `eurekaclinical-`. Microservices that are specific to your site might be named according to your own convention, such as beginning with the site's name, e.g., `emory-`.
 
-## Project naming
-Projects are named in all-lowercase with dashes between words. Infrastructural projects begin with `eurekaclinical-`. Projects that are specific to your site might be named according to your own convention, such as beginning with the site's name, e.g., `emory-`.
+# Project structure
 
 ## Projects that compose a microservice
 Eureka! Clinical microservices are split in up to four components, each a separate project:
 
-* `eurekaclinical-<name>-service`: the REST services that the microservice provides. `name` is the name of the service in all-lowercase.
-* `eurekaclinical-<name>-webapp`: any user-facing web pages that the microservice provides, and a proxy servlet that provides access to any REST APIs that the webapp calls. `name` is the name of the service in all-lowercase.
-* `eurekaclinical-<name>-common`: any common code that the webapp and the service projects share. `name` is the name of the service in all-lowercase.
-* `eurekaclinical-<name>-client`: POJOs that correspond to the JSON objects that are specified by the REST APIs, and client classes that provide a simple way for Java programs to access the REST APIs provided by the microservice. `name` is the name of the service in all-lowercase.
+* `eurekaclinical-<name>-service`: the REST services that the microservice provides. `name` is the name of the microservice in all-lowercase, and `service` identifies the project as providing REST APIs.
+* `eurekaclinical-<name>-webapp`: any user-facing web pages that the microservice provides, and a proxy servlet that provides access to any REST APIs that the webapp calls. `name` is the name of the service in all-lowercase, and `webapp` identifies the project as providing web pages.
+* `eurekaclinical-<name>-common`: any common code that the webapp and the service projects share. `name` is the name of the microservice in all-lowercase, and `common` identifies the project as providing common code.
+* `eurekaclinical-<name>-client`: POJOs that correspond to the JSON objects that are specified by the REST APIs, and client classes that provide a simple way for Java programs to access the REST APIs provided by the microservice. `name` is the name of the microservice in all-lowercase, and `client` identifies the project as providing REST API clients and communication objects.
 
 For microservices that are specific to a deployment, you may replace the `eurekaclinical` prefix with another prefix that describes the deployment, for example, the name of your organization.
 
