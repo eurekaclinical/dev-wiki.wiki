@@ -598,7 +598,7 @@ Here is a `persistence.xml` template. Note that it specifies the data source nam
         xmlns="http://java.sun.com/xml/ns/persistence" 
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
         xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
-  <persistence-unit name="user-agreement-service-jpa-unit" transaction-type="RESOURCE_LOCAL">
+  <persistence-unit name="<name>-service-jpa-unit" transaction-type="RESOURCE_LOCAL">
     <provider>org.hibernate.ejb.HibernatePersistence</provider>
     <non-jta-data-source>java:comp/env/jdbc/EurekaClinical<Name>Service</non-jta-data-source>
     ...class tags go here
