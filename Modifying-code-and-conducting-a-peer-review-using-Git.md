@@ -22,23 +22,15 @@ $ # if rebase is fine, perform QA to make sure the fix works with latest code
 $ # if rebase fails, fix conflicts and make a new commit in the "bugfix" branch
 ```
 
-After the code is modified, and works with the latest codebase, send an email for a peer review.  The peer reviewer should perform the following steps to get the code changes in order to validate them.  Replace 'other-developer' with the username of the person requesting the peer review.  Replace $USER with the peer reviewer's username.
+After the code is modified, and works with the latest codebase, submit a pull request to GitHub.  The peer reviewer will review the changes online and ask questions through GitHub's commenting mechanism. The reviewer may merge the request or ask for additional changes. The reviewer may also test the changes, if needed, as follows:
 
-# Performing a code review
+* Find the ID number of the pull request. This is the sequence of digits right after the pull request's title.
+* Fetch the reference to the pull request based on its ID number, creating a new branch in the process:
 ```
-$ git remote add other-developer $USER@git.cci.emory.edu:/opt/git/other-developer/eureka # add other developer's repository, if it doesn't exist already
-$ git fetch other-developer # fetch the latest changes from the developer's repository
-$ git checkout other-developer/bugfix # checkout whichever branch needs to be peer reviewed
-$ git diff master # diff the branch against whichever branch you choose (master, upstream-master, etc)
-$ # test the changes, if needed
+git fetch origin pull/ID/head:BRANCHNAME
 ```
-
-If the code changes are valid, then the code can be integrated into upstream with a merge.
-
-# Integrate code changes
+* Switch to the new branch that is based on this pull request:
+``
+git checkout BRANCHNAME
 ```
-$ git checkout upstream-master # switch to the local branch that tracks remote upstream branch
-$ git merge other-developer/bugfix # bring changes from other-developer's "bugfix" branch into upstream (should generally be a fast-forward merge)
-$ git push upstream upstream-master:master # if the merge is successful, send the local upstream master branch to the upstream master branch
-```
-Now, the upstream code should contain the bugfix from other-developer.
+At this point, you can do anything you want with the branch. You can review code, or build and run it.
