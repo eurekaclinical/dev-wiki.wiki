@@ -139,6 +139,32 @@ Every webapp and service component has a class that implements `CasEurekaClinica
 ## Configuration
 The wiring together of Guice, Jersey, JPA, etc. is done in the `org.eurekaclinical.<name>.<component>.config` package.
 
+To make this happen, we put the following in the `WEB-INF/web.xml` file:
+```
+<web-app version="2.5" xmlns="http://java.sun.com/xml/ns/javaee" 
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
+    <!-- THIS LISTENER CONFIGURES THE GUICE INJECTION -->
+    <listener>
+        <listener-class>org.eurekaclinical.<name>.<component>.config.ContextListener</listener-class>
+    </listener>
+    <listener>
+        <listener-class>org.jasig.cas.client.session.SingleSignOutHttpSessionListener</listener-class>
+    </listener>
+    <filter>
+        <filter-name>Guice Filter</filter-name>
+        <filter-class>com.google.inject.servlet.GuiceFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>Guice Filter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <session-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+</web-app>
+```
+
 There are three classes that must appear in this package:
 
 ### AppModule.java
