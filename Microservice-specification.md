@@ -1,4 +1,6 @@
+# Authentication
 
+All microservices that have protected resources for which access requires that the user has logged in must implement version 2 of the CAS protocol, described at https://apereo.github.io/cas/5.0.x/protocol/CAS-Protocol-V2-Specification.html.
 
 # The service
 
