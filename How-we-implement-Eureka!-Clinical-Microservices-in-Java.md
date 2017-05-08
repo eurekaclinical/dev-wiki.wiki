@@ -153,6 +153,63 @@ bind(new TypeLiteral<RoleDao<RoleEntity>>() {}).to(<service-specific data access
 
 ## ServletModule.java
 
+This class extends `com.google.inject.AbstractModule.java` and replaces the web.xml.
+
+### Webapps
+
+This class configures CAS, configures the "protected" URLs that will require CAS login, and maps any servlets to URLs.
+
+```
+public class ServletModule extends AbstractServletModule {
+    
+    private static final String CONTAINER_PATH = "/site/*";
+
+    private static final String CONTAINER_PROTECTED_PATH = "/protected/*";
+    
+    private final <application properties> properties;
+
+    public ServletModule(<application properties> inProperties) {
+        super(inProperties, CONTAINER_PATH, CONTAINER_PROTECTED_PATH);
+        this.properties = inProperties;
+    }
+    
+    @Override
+    protected void setupServlets() {
+        serve("/protected/get-session").with(PostMessageLoginServlet.class);
+        ...
+        serve("/proxy-resource/*").with(ProxyServlet.class);
+        serve("/destroy-session").with(DestroySessionServlet.class);
+    }
+
+    @Override
+    protected Map<String, String> getCasValidationFilterInitParams() {
+        Map<String, String> params = new HashMap<>();
+        params.put("casServerUrlPrefix", this.properties.getCasUrl());
+        params.put("serverName", this.properties.getProxyCallbackServer());
+        params.put("proxyCallbackUrl", getCasProxyCallbackUrl());
+        params.put("proxyReceptorUrl", getCasProxyCallbackPath());
+        return params;
+    }
+
+}
+```
+
+### Services
+
+The class configures Jersey with the list of packages in which to look for REST resources as follows:
+
+```
+public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPersist {
+
+    private static final String PACKAGE_NAMES = "org.eurekaclinical.<name>.service.resource";
+
+    public UserAgreementServletModule(<properties class> inProperties) {
+        super(inProperties, PACKAGE_NAMES);
+    }
+
+}
+```
+
 # Testing
 
 The following maven profile will setup embedded tomcat to run an Eureka! Clinical service on your own computer with embedded tomcat and an h2 database:
