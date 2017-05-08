@@ -41,4 +41,4 @@ $ git checkout upstream-master # switch to the local branch that tracks remote u
 $ git merge other-developer/bugfix # bring changes from other-developer's "bugfix" branch into upstream (should generally be a fast-forward merge)
 $ git push upstream upstream-master:master # if the merge is successful, send the local upstream master branch to the upstream master branch
 ```
-Now, the upstream code should contain the buxfix from other-developer.
+Now, the upstream code should contain the bugfix from other-developer.
