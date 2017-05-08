@@ -145,6 +145,7 @@ import org.eurekaclinical.standardapis.dao.UserDao;
 bind(new TypeLiteral<UserDao<UserEntity>>() {}).to(<service-specific data access object for users>.class);
 bind(new TypeLiteral<UserDao<? extends org.eurekaclinical.standardapis.entity.UserEntity<? extends org.eurekaclinical.standardapis.entity.RoleEntity>>>() {}).to(<service-specific data access object for users>.class);
 bind(new TypeLiteral<RoleDao<RoleEntity>>() {}).to(<service-specific data access object for roles>.class);
+```
 
 # Testing
 
