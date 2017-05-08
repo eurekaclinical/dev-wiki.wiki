@@ -25,10 +25,10 @@ Finally, the developer can add the upstream remote, or any others:
 ```
 $ git remote add upstream https://github.com/eurekaclinical/project.git
 $ git remote -v
-origin    user@git.cci.emory.edu:/opt/git/user/project.git (fetch)
-origin    user@git.cci.emory.edu:/opt/git/user/project.git (push)
-upstream    user@git.cci.emory.edu:/opt/git/aiw/project.git (fetch)
-upstream    user@git.cci.emory.edu:/opt/git/aiw/project.git (push)
+origin    https://github.com/user/project.git (fetch)
+origin    https://github.com/user/project.git (push)
+upstream    https://github.com/eurekaclinical/project.git (fetch)
+upstream    https://github.com/eurekaclinical/project.git (push)
 ```
 Then, push the local master branch to upstream as follows:
 ```
