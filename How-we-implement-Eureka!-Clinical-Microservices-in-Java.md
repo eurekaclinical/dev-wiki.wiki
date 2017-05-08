@@ -106,7 +106,9 @@ We use the maven build system and provide various dependencies and parent poms t
 </project>
 ```
 
-Replace `<artifact id>` with the artifact id of the project. Note that we specify version numbers of dependencies as properties, which makes them easier to locate and change.
+Replace `<artifact id>` with the project name as described above. The "name" in the pom follows the convention `Eureka! Clinical <Name> <Component>`. Microservices intended for local deployment only may have a different convention, such as `Emory <Name> <Component>`. 
+
+Note that we specify version numbers of dependencies as properties, which makes them easier to locate and change.
 
 # Public code release
 We release our projects on Maven Central. We follow Maven's recommended versioning scheme (see http://maven.apache.org/maven-release/maven-release-plugin/).
