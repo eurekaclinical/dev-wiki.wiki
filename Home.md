@@ -2,4 +2,4 @@ Welcome to the Eureka! Clinical developers wiki!
 
 If you have cloned a Eureka! Clinical project from GitHub and just want to build it, see [[Building Eureka! Clinical projects|Building Eureka! Clinical projects]].
 
-If you want to contribute to the project, learn about how we structure our projects at [[Structure of Eureka! Clinical microservices|Structure of Eureka! Clinical microservices]]. Also, read the [[Eureka! Clinical microservice specification|Eureka! Clinical microservice specification]].
+If you want to contribute to the project, learn about how we structure our projects at [[Structure of Eureka! Clinical microservices|Structure of Eureka! Clinical microservices]]. Read the [[Eureka! Clinical microservice specification|Eureka! Clinical microservice specification]]. Finally, check out our [[Development guidelines and requirements|Development guidelines and requirements]].
