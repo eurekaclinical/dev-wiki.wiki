@@ -133,10 +133,11 @@ The general package layout for webapp projects is as follows:
 The general package layout for client projects is as follows:
 * `org.eurekaclinical.<name>.client` (The client classes)
 * `org.eurekaclinical.<name>.client.comm` (REST communication POJOs)
-## Application properties
+
+# Application properties
 Every webapp and service component has a class that implements `CasEurekaClinicalProperties` and specifies properties that may be put in the component's `application.properties` file. The class goes in `org.eurekaclinical.<name>.<component>.props`. Typical uses of properties include specifying the URLs for the CAS server or Eureka! Clinical services.
 
-## Configuration
+# Configuration
 The wiring together of Guice, Jersey, JPA, etc. is done in the `org.eurekaclinical.<name>.<component>.config` package.
 
 To make this happen, we put the following in the `WEB-INF/web.xml` file:
@@ -167,10 +168,10 @@ To make this happen, we put the following in the `WEB-INF/web.xml` file:
 
 There are three classes that must appear in the `org.eurekaclinical.<name>.<component>.config` package:
 
-### AppModule.java
+## AppModule.java
 This class extends `com.google.inject.AbstractModule.java` and binds all injected classes and interfaces. 
 
-#### Webapp bindings
+### Webapp bindings
 Typical webapps will bind the following at a minimum:
 
 ```
@@ -187,7 +188,7 @@ bind(CasEurekaClinicalProperties.class).toInstance(this.properties); //for speci
 bind(EurekaClinicalUserAgreementProxyClient.class).toInstance(this.client); //for calling the corresponding service
 ```
 
-#### Service bindings
+### Service bindings
 Typical services will bind the following at a minimum:
 
 ```
@@ -200,10 +201,10 @@ bind(new TypeLiteral<UserDao<? extends org.eurekaclinical.standardapis.entity.Us
 bind(new TypeLiteral<RoleDao<RoleEntity>>() {}).to(<service-specific data access object for roles>.class);
 ```
 
-### ServletModule.java
+## ServletModule.java
 This class extends `com.google.inject.AbstractModule.java` and replaces the web.xml. Your own custom servlet bindings go in the `setupServlets` method.
 
-#### Webapps
+### Webapps
 This class configures CAS and maps servlets to URLs.
 
 ```
@@ -246,7 +247,7 @@ public class ServletModule extends AbstractServletModule {
 
 If the component uses role information to alter functionality, make `ServletModule` extend `org.eurekaclinical.common.config.AbstractAuthorizingServletModule` instead.
 
-#### Services
+### Services
 The class configures Jersey with the list of packages in which to look for REST resources as follows:
 
 ```
@@ -265,10 +266,10 @@ public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPer
 
 The `PACKAGE_NAMES` field should contain a semicolon-delimited list of packages that contain REST resource classes. Extend `AbstractAuthorizingJerseyServletModuleWithPersist` if your service has REST APIs that access a database using JPA. If your service has no database layer, instead extend `org.eurekaclinical.common.config.AbstractAuthorizingJerseyServletModule`.
 
-### ContextListener.java
+## ContextListener.java
 This servlet context listener should extend `com.google.inject.servlet.GuiceServletContextListener`. 
 
-#### Webapps
+### Webapps
 For a webapp, it must contain the following at a minimum:
 
 ```
@@ -307,7 +308,7 @@ public class ContextListener extends GuiceServletContextListener {
 
 The getInjector method creates the AppModule and the ServletModule, and it creates the Guice injector. It also manages the lifecycle of the client for the corresponding service.
 
-#### Services
+### Services
 The listener for services is a little different in that it sets up JPA persistence for the REST resources:
 
 ```
@@ -339,18 +340,18 @@ public class UserAgreementContextListener extends GuiceServletContextListener {
 }
 ```
 
-## Data access objects
+# Data access objects
 We put data access objects in the microservice's service project in the package `org.eurekaclinical.<name>.service.dao`. For each DAO, we create an interface that extends `org.eurekaclinical.standardapis.dao.Dao`, and we create a corresponding class that implements the interface and extends `org.eurekaclinical.standardapis.dao.GenericDao`. The name of the class is that of the interface, prefixed with `Jpa`.
 
-## Entities
+# Entities
 We put JPA entities in the microservice's service project in the package `org.eurekaclinical.<name>.service.entity`.
 
-## REST resources
+# REST resources
 We put REST resources in the microservice's service project in the package `org.eurekaclinical.<name>.service.resource`.
 
 Eureka! Clinical REST resources accept and return JSON. We put the REST communication objects in a separate `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client.comm` package, and we make the service project depend on the client project.
 
-## REST clients
+# REST clients
 We implement two Java classes for other projects to call a service's REST APIs. The classes go in the `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client` package. Both classes extend `org.eurekaclinical.common.comm.clients.EurekaClinicalClient`. The classes are:
 
 * `EurekaClinical<Name>ProxyClient.java`: intended to be used by the webapp's proxy servlet and by other Java applications, it directly calls the REST services provided by the service project. `Name` is the name of the service in camel case.
