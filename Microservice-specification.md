@@ -20,6 +20,9 @@ Eureka! Clinical provides a set of standard capabilities that should always be i
 
 # The webapp
 
+## Protected web pages
+Pages that are protected by CAS should have a path that is prefixed with `/protected/`.
+
 ## Proxying
 `/proxy-resource`: the part of the URL following `/proxy-resource` is passed to a proxy, which forwards the call to a REST service.
 
