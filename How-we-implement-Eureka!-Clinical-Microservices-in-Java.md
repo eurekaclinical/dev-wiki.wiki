@@ -161,7 +161,7 @@ bind(new TypeLiteral<RoleDao<RoleEntity>>() {}).to(<service-specific data access
 This class extends `com.google.inject.AbstractModule.java` and replaces the web.xml.
 
 #### Webapps
-This class configures CAS, configures the "protected" URLs that will require CAS login, and maps any servlets to URLs.
+This class configures CAS and maps servlets to URLs.
 
 ```
 import org.eurekaclinical.common.config.AbstractServletModule;
