@@ -24,10 +24,10 @@ Eureka! Clinical provides a set of standard capabilities that should always be i
 `/proxy-resource`: the part of the URL following `/proxy-resource` is passed to a proxy, which forwards the call to a REST service.
 
 ## Logging in
-`/protected/login`: triggers a redirect to CAS according to the CAS version 2 protocol. When CAS redirects back to the the webapp, the webapp should create its own session and pass the session id back to the client as a cookie.
+`/protected/login`: triggers a redirect to CAS according to the CAS version 2 protocol. When CAS redirects back to the the webapp, the webapp should create its own session and pass the session id back to the client as a cookie. Implementing this call is not necessary if the user workflow is such that the user will always be logged into CAS by the time they access the webapp.
 
 ## Logging out
-`/logout`: destroys the webapp's session, and triggers a redirect either to the CAS logout URL or to any specified URL (will not log the user out of CAS).
+`/logout`: destroys the webapp's session, and triggers a redirect either to the CAS logout URL or to any specified URL (will not log the user out of CAS). Implementing this call is not necessary if the user workflow is such that the user will never log out through this webapp.
 
 ## Getting a session
 `/protected/get-session`: assuming the user already has an active CAS session, this call gets a session for this webapp, creating one if necessary.
