@@ -12,9 +12,7 @@ Microservices are named in all-lowercase with dashes between words.
 
 In the text below, when you see `<name>`, replace with the microservice name. When you see `<Name>`, replace with the same name but with dashes omitted and words in camel case.
 
-# Project structure
-
-## Projects that compose a microservice
+# Projects that compose a microservice
 Eureka! Clinical microservices are split in up to four components, each a separate project:
 
 * `eurekaclinical-<name>-service`: the REST services that the microservice provides. `service` identifies the project as providing REST APIs.
