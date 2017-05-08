@@ -160,12 +160,17 @@ This class extends `com.google.inject.AbstractModule.java` and replaces the web.
 This class configures CAS, configures the "protected" URLs that will require CAS login, and maps any servlets to URLs.
 
 ```
+import org.eurekaclinical.common.config.AbstractServletModule;
+import org.eurekaclinical.common.servlet.DestroySessionServlet;
+import org.eurekaclinical.common.servlet.LoginServlet;
+import org.eurekaclinical.common.servlet.LogoutServlet;
+import org.eurekaclinical.common.servlet.PostMessageLoginServlet;
+import org.eurekaclinical.common.servlet.ProxyServlet;
+...
 public class ServletModule extends AbstractServletModule {
     
     private static final String CONTAINER_PATH = "/site/*";
-
     private static final String CONTAINER_PROTECTED_PATH = "/protected/*";
-    
     private final <application properties> properties;
 
     public ServletModule(<application properties> inProperties) {
