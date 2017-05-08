@@ -108,7 +108,7 @@ We use the maven build system and provide various dependencies and parent poms t
 </project>
 ```
 
-Replace `<artifact id>` with the project name as described above. The "name" in the pom follows the convention `Eureka! Clinical <Name> <Component>`. Microservices intended for local deployment only may have a different convention, such as `Emory <Name> <Component>`. 
+Replace `<artifact id>` with the project name as described above. The "name" in the pom follows the convention `Eureka! Clinical <Display Name> <Component>`. Replace `<Display Name>` with a human friendly name. Microservices intended for local deployment only may have a different convention, such as `Emory <Display Name> <Component>`. 
 
 Note that we specify version numbers of dependencies as properties, which makes them easier to locate and change.
 
