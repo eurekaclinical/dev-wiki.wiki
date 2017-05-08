@@ -112,6 +112,8 @@ Replace `<artifact id>` with the artifact id of the project. Note that we specif
 
 New components should adopt the package name `org.eurekaclinical.<name>`. If the name has dashes, omit them in the package name.
 
+# Guice configuration
+
 Guice should be configured in two classes in the `org.eurekaclinical.<name>.config` package:
 
 ## AppModule.java
