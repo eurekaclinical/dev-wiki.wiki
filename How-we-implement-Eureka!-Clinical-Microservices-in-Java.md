@@ -219,7 +219,7 @@ public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPer
 
 ## Data access objects
 
-We put data access objects in `org.eurekaclinical.<name>.service.dao`.
+We put data access objects in `org.eurekaclinical.<name>.service.dao`. For each DAO, we create an interface that extends `org.eurekaclinical.standardapis.dao.Dao`, and we create a corresponding class that implements the interface and extends `org.eurekaclinical.standardapis.dao.GenericDao`. The name of the class is that of the interface, prefixed with `Jpa`.
 
 ## Entities
 
@@ -228,6 +228,8 @@ We put JPA entities in `org.eurekaclinical.<name>.service.entity`.
 ## REST Resources
 
 We put REST resources in `org.eurekaclinical.<name>.service.resource`.
+
+Eureka! Clinical REST resources accept and return JSON.
 
 # Testing
 
