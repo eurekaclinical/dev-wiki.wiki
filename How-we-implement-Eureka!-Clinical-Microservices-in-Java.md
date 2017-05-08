@@ -165,7 +165,7 @@ To make this happen, we put the following in the `WEB-INF/web.xml` file:
 </web-app>
 ```
 
-There are three classes that must appear in this package:
+There are three classes that must appear in the `org.eurekaclinical.<name>.<component>.config` package:
 
 ### AppModule.java
 This class extends `com.google.inject.AbstractModule.java` and binds all injected classes and interfaces. 
