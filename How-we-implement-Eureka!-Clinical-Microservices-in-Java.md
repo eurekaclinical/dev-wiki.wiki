@@ -119,7 +119,7 @@ Every webapp and service component has a class that implements `CasEurekaClinica
 
 Configuration goes in the `org.eurekaclinical.<name>.<component>.config` package.
 
-Guice should be configured in two classes in this package:
+Guice should be configured in three classes in this package:
 
 ### AppModule.java
 This class extends `com.google.inject.AbstractModule.java` and binds all injected classes and interfaces. 
@@ -223,6 +223,42 @@ public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPer
 ```
 
 The `PACKAGE_NAMES` field should contain a semicolon-delimited list of packages that contain REST resource classes. Extend `AbstractAuthorizingJerseyServletModuleWithPersist` if your service has REST APIs that access a database using JPA. If your service has no database layer, instead extend `org.eurekaclinical.common.config.AbstractAuthorizingJerseyServletModule`.
+
+### ContextListener.java
+
+This servlet context listener should extend `com.google.inject.servlet.GuiceServletContextListener`. It must contain the following at a minimum:
+
+```
+public class ContextListener extends GuiceServletContextListener {
+
+    private final <Name><Component>Properties properties = new <Name><Component>Properties();
+    private InjectorSupport injectorSupport;
+    private EurekaClinical<Name>ProxyClient client = new EurekaClinical<Name>ProxyClient(this.properties.getServiceUrl());
+    
+    @Override
+    protected Injector getInjector() {
+        /*
+         * Must be created here in order for the modules to initialize 
+         * correctly.
+         */
+        if (this.injectorSupport == null) {
+            this.injectorSupport = new InjectorSupport(
+                    new Module[]{
+                        new AppModule(this.properties, client),
+                        new ServletModule(this.properties),
+                    },
+                    this.properties);
+        }
+        return this.injectorSupport.getInjector();
+    }
+
+    @Override
+    public void contextDestroyed(ServletContextEvent servletContextEvent) {
+        super.contextDestroyed(servletContextEvent);
+        this.client.close();
+    }
+}
+```
 
 ## Data access objects
 
