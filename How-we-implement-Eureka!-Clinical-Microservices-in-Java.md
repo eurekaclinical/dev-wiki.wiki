@@ -356,6 +356,70 @@ We implement two Java classes for other projects to call a service's REST APIs. 
 * `EurekaClinical<Name>ProxyClient.java`: intended to be used by the webapp's proxy servlet and by other Java applications, it directly calls the REST services provided by the service project. `Name` is the name of the service in camel case.
 * `EurekaClinical<Name>Client.java`: intended to be used by client HTML pages, it calls the REST services via the proxy URL provided by the webapp. `Name` is the name of the service in camel case.
 
+
+
+# Database schema specification
+The database schema that is used by the service is specified as a liquibase changelog file in XML format. In the source package, its path should be `src/main/resources/dbmigration/changelog-master.xml`. In the compiled warfile, its path should be `WEB-INF/classes/dbmigration/changelog-master.xml`. The `databaseChangeLog` tag should be as follows, which sets the API version to 3.3 and sets a logical file path:
+```
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" 
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext                                                                                        
+                         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd                                                                                  
+                         http://www.liquibase.org/xml/ns/dbchangelog                                                                                    
+                         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.3.xsd" 
+                   logicalFilePath="changelog-master.xml">
+```
+
+# Persistence unit specification
+
+Here is a template for the persistence unit specification file. Its path must be `src/main/resources/META-INF/persistence.xml`. Note that it specifies the data source name using the `EurekaClinical<Name>Service` convention with the service's name in camel case, it sets the `hibernate.id.new_generator_mappings` property to `true`, and it sets the `hibernate.hbm2ddl.auto` property to `auto`.
+
+```
+<persistence version="2.0" 
+        xmlns="http://java.sun.com/xml/ns/persistence" 
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+  <persistence-unit name="<name>-service-jpa-unit" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.ejb.HibernatePersistence</provider>
+    <non-jta-data-source>java:comp/env/jdbc/EurekaClinical<Name>Service</non-jta-data-source>
+    ...class tags go here
+    <properties>
+      <!-- Disable the second-level cache -->
+      <property name="hibernate.cache.provider_class" value="org.hibernate.cache.NoCacheProvider"/>
+      <property name="hibernate.hbm2ddl.auto" value="validate"/>
+      <!-- property name="hibernate.dialect" value="org.hibernate.dialect.Oracle10gDialect" / -->
+      <!-- Default is false for backwards compatibility. Should be used on all
+				new projects -->
+      <property name="hibernate.id.new_generator_mappings" value="true"/>
+    </properties>
+  </persistence-unit>
+</persistence>
+```
+
+# Logging
+For logging, we use SLF4J with the java.util.logging backend. Some dependent packages are hard-coded to use log4j for logging. As a result, we maintain 2 logging configuration files per component:
+
+## `src/main/resources/logging.properties`
+The java.util.logging configuration. By default, this file contains:
+```
+.level = INFO
+
+handlers = java.util.logging.FileHandler
+
+java.util.logging.FileHandler.level = ALL
+java.util.logging.FileHandler.formatter = java.util.logging.SimpleFormatter
+java.util.logging.FileHandler.pattern = ${catalina.base}/logs/ec-<name>-<component>.log
+java.util.logging.FileHandler.limit = 1000000
+java.util.logging.FileHandler.count = 10
+```
+
+## `src/main/resources/commons-logging.properties`
+Configuration for log4j. This has one line that passes logs to java.util.logging: 
+```
+org.apache.commons.logging.Log=org.apache.commons.logging.impl.Jdk14Logger
+```
+
 # Testing
 The following maven profile will setup embedded tomcat to run an Eureka! Clinical service on your own computer with embedded tomcat and an h2 database:
 
@@ -715,65 +779,3 @@ The following profile will do the same for an Eureka! Clinical webapp (replace r
 ```
 
 Notice how it copies the corresponding service's changelog-master.xml file so that an h2 database can be created.
-
-# Database schema specification
-The database schema that is used by the service is specified as a liquibase changelog file in XML format. In the source package, its path should be `src/main/resources/dbmigration/changelog-master.xml`. In the compiled warfile, its path should be `WEB-INF/classes/dbmigration/changelog-master.xml`. The `databaseChangeLog` tag should be as follows, which sets the API version to 3.3 and sets a logical file path:
-```
-<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" 
-                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
-                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext                                                                                        
-                         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd                                                                                  
-                         http://www.liquibase.org/xml/ns/dbchangelog                                                                                    
-                         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.3.xsd" 
-                   logicalFilePath="changelog-master.xml">
-```
-
-# Persistence unit specification
-
-Here is a template for the persistence unit specification file. Its path must be `src/main/resources/META-INF/persistence.xml`. Note that it specifies the data source name using the `EurekaClinical<Name>Service` convention with the service's name in camel case, it sets the `hibernate.id.new_generator_mappings` property to `true`, and it sets the `hibernate.hbm2ddl.auto` property to `auto`.
-
-```
-<persistence version="2.0" 
-        xmlns="http://java.sun.com/xml/ns/persistence" 
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-        xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
-  <persistence-unit name="<name>-service-jpa-unit" transaction-type="RESOURCE_LOCAL">
-    <provider>org.hibernate.ejb.HibernatePersistence</provider>
-    <non-jta-data-source>java:comp/env/jdbc/EurekaClinical<Name>Service</non-jta-data-source>
-    ...class tags go here
-    <properties>
-      <!-- Disable the second-level cache -->
-      <property name="hibernate.cache.provider_class" value="org.hibernate.cache.NoCacheProvider"/>
-      <property name="hibernate.hbm2ddl.auto" value="validate"/>
-      <!-- property name="hibernate.dialect" value="org.hibernate.dialect.Oracle10gDialect" / -->
-      <!-- Default is false for backwards compatibility. Should be used on all
-				new projects -->
-      <property name="hibernate.id.new_generator_mappings" value="true"/>
-    </properties>
-  </persistence-unit>
-</persistence>
-```
-
-# Logging
-For logging, we use SLF4J with the java.util.logging backend. Some dependent packages are hard-coded to use log4j for logging. As a result, we maintain 2 logging configuration files per component:
-
-## `src/main/resources/logging.properties`
-The java.util.logging configuration. By default, this file contains:
-```
-.level = INFO
-
-handlers = java.util.logging.FileHandler
-
-java.util.logging.FileHandler.level = ALL
-java.util.logging.FileHandler.formatter = java.util.logging.SimpleFormatter
-java.util.logging.FileHandler.pattern = ${catalina.base}/logs/ec-<name>-<component>.log
-java.util.logging.FileHandler.limit = 1000000
-java.util.logging.FileHandler.count = 10
-```
-
-## `src/main/resources/commons-logging.properties`
-Configuration for log4j. This has one line that passes logs to java.util.logging: 
-```
-org.apache.commons.logging.Log=org.apache.commons.logging.impl.Jdk14Logger
-```
