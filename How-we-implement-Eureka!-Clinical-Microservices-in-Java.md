@@ -30,6 +30,7 @@ We do not use an off-the-shelf web application framework. Rather, we compose our
 * Google Guice 3.0 (dependency injection)
 * Jersey 1.17.1 (REST)
 * Hibernate 5.0.6.Final (object-relational mapping)
+* Tomcat 7
 
 Where possible, instead of accessing these components directly, we call them through the following standard APIs:
 * JPA 2.1 (Java Persistence)
@@ -638,4 +639,27 @@ Here is a `persistence.xml` template. Note that it specifies the data source nam
     </properties>
   </persistence-unit>
 </persistence>
+```
+
+# Log file
+For logging, we use SLF4J with the java.util.logging backend. Some dependent packages are hard-coded to use log4j for logging. As a result, we maintain 2 logging configuration files per component:
+
+## `src/main/resources/logging.properties`
+The java.util.logging configuration. By default, this file contains:
+```
+.level = INFO
+
+handlers = java.util.logging.FileHandler
+
+java.util.logging.FileHandler.level = ALL
+java.util.logging.FileHandler.formatter = java.util.logging.SimpleFormatter
+java.util.logging.FileHandler.pattern = ${catalina.base}/logs/ec-<name>-<component>.log
+java.util.logging.FileHandler.limit = 1000000
+java.util.logging.FileHandler.count = 10
+```
+
+## `src/main/resources/commons-logging.properties`
+Configuration for log4j. This has one line that passes logs to java.util.logging: 
+```
+org.apache.commons.logging.Log=org.apache.commons.logging.impl.Jdk14Logger
 ```
