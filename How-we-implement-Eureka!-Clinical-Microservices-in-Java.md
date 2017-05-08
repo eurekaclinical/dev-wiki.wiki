@@ -243,10 +243,6 @@ public class ContextListener extends GuiceServletContextListener {
     
     @Override
     protected Injector getInjector() {
-        /*
-         * Must be created here in order for the modules to initialize 
-         * correctly.
-         */
         if (this.injectorSupport == null) {
             this.injectorSupport = new InjectorSupport(
                     new Module[]{
