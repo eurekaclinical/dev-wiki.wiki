@@ -222,7 +222,7 @@ public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPer
 }
 ```
 
-Extending `AbstractAuthorizingJerseyServletModuleWithPersist` is appropriate for services that have REST APIs and access a database using JPA. If your service has no database layer, instead extend `org.eurekaclinical.common.config.AbstractAuthorizingJerseyServletModule`.
+The `PACKAGE_NAMES` field should contain a semicolon-delimited list of packages that contain REST resource classes. Extending `AbstractAuthorizingJerseyServletModuleWithPersist` is appropriate for services that have REST APIs and access a database using JPA. If your service has no database layer, instead extend `org.eurekaclinical.common.config.AbstractAuthorizingJerseyServletModule`.
 
 ## Data access objects
 
