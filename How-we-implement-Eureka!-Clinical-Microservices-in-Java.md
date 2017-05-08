@@ -119,16 +119,16 @@ We release our projects on Maven Central. We follow Maven's recommended versioni
 New microservices should adopt the package name `org.eurekaclinical.<name>.<component>`. If the name has dashes, omit them in the package name. The component should be `webapp`, `service`, `client`, or `common`.
 
 The general package layout for service projects is as follows:
-* org.eurekaclinical.<name>.service.config (Guice, Jersey, etc. configuration)
-* org.eurekaclinical.<name>.service.dao (Data access objects)
-* org.eurekaclinical.<name>.service.entity (JPA entities)
-* org.eurekaclinical.<name>.service.props (Application properties)
-* org.eurekaclinical.<name>.service.resource (REST resources)
+* `org.eurekaclinical.<name>.service.config` (Guice, Jersey, etc. configuration)
+* `org.eurekaclinical.<name>.service.dao` (Data access objects)
+* `org.eurekaclinical.<name>.service.entity` (JPA entities)
+* `org.eurekaclinical.<name>.service.props` (Application properties)
+* `org.eurekaclinical.<name>.service.resource` (REST resources)
 
 The general package layout for webapp projects is as follows:
-* org.eurekaclinical.<name>.webapp.config (Guice, Jersey, etc. configuration
-* org.eurekaclinical.<name>.webapp.props (Application properties)
-* org.eurekaclinical.<name>.webapp.servlet (Servlets)
+* `org.eurekaclinical.<name>.webapp.config` (Guice, Jersey, etc. configuration
+* `org.eurekaclinical.<name>.webapp.props` (Application properties)
+* `org.eurekaclinical.<name>.webapp.servlet` (Servlets)
 
 ## Application properties
 Every webapp and service component has a class that implements `CasEurekaClinicalProperties` and specifies properties that may be put in the component's `application.properties` file. The class goes in `org.eurekaclinical.<name>.<component>.props`. Typical uses of properties include specifying the URLs for the CAS server or Eureka! Clinical services.
