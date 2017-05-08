@@ -114,8 +114,8 @@ New components should adopt the package name `org.eurekaclinical.<name>`. If the
 
 Guice should be configured in two classes in the `org.eurekaclinical.<name>.config` package:
 
-## `com.google.inject.AbstractModule.java`
-This class binds all injected classes and interfaces. 
+## AppModule.java
+This class extends `com.google.inject.AbstractModule.java` and binds all injected classes and interfaces. 
 
 ### Webapp bindings
 
