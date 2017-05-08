@@ -22,7 +22,7 @@ Eureka! Clinical provides a set of standard capabilities that should always be i
 
 ## Special URLs
 
-* Pages that are protected by CAS must have a path that is prefixed with `/protected/`.
+* `/protected`: Pages that are protected by CAS must have a path that is prefixed with `/protected`.
 * `/proxy-resource`: the part of the URL following `/proxy-resource` is passed to a proxy, which forwards the call to a REST service.
 
 * `/protected/login`: triggers a redirect to CAS according to the CAS version 2 protocol. When CAS redirects back to the the webapp, the webapp should create its own session and pass the session id back to the client as a cookie. Implementing this call is not necessary if the user workflow is such that the user will always be logged into CAS by the time they access the webapp.
