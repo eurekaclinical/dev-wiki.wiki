@@ -1,6 +1,6 @@
-This document describes the steps needed to ask for, and to perform a peer review on source code for the AIW project.  For this document, we will use the Eureka! codebase as an example.
+This document describes the steps needed to ask for, and to perform a peer review on source code for any Eureka! Clinical project.  For this document, we will use the Eureka! Clinical Analytics codebase as an example.
 
-To make changes to the a codebase, first obtain a copy of the code and create a personal fork, as described on Creating and Forking Projects page.
+To make changes to the a codebase, first obtain a copy of the code and create a personal fork, as described on [[Creating and forking projects|Creating and forking projects]] page.
 
 Now, checkout the personal master branch, make sure it's up to date, and then create a new feature branch from that branch
 
