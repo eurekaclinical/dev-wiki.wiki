@@ -108,20 +108,20 @@ We use the maven build system and provide various dependencies and parent poms t
 
 Replace `<artifact id>` with the artifact id of the project. Note that we specify version numbers of dependencies as properties, which makes them easier to locate and change.
 
-# Java package structure
+# Java packages
 
 New components should adopt the package name `org.eurekaclinical.<name>`. If the name has dashes, omit them in the package name.
 
-# Configuration
+## Configuration
 
-Configuration goes in the `org.eurekaclinical.<name>.config` package.
+Configuration goes in the `org.eurekaclinical.<name>.<service-or-webapp>.config` package.
 
 Guice should be configured in two classes in this package:
 
-## AppModule.java
+### AppModule.java
 This class extends `com.google.inject.AbstractModule.java` and binds all injected classes and interfaces. 
 
-### Webapp bindings
+#### Webapp bindings
 
 Typical webapps will bind the following at a minimum:
 
@@ -139,7 +139,7 @@ bind(CasEurekaClinicalProperties.class).toInstance(this.properties); //for speci
 bind(EurekaClinicalUserAgreementProxyClient.class).toInstance(this.client); //for calling the corresponding service
 ```
 
-### Service bindings
+#### Service bindings
 
 Typical services will bind the following at a minimum:
 
@@ -153,11 +153,11 @@ bind(new TypeLiteral<UserDao<? extends org.eurekaclinical.standardapis.entity.Us
 bind(new TypeLiteral<RoleDao<RoleEntity>>() {}).to(<service-specific data access object for roles>.class);
 ```
 
-## ServletModule.java
+### ServletModule.java
 
 This class extends `com.google.inject.AbstractModule.java` and replaces the web.xml.
 
-### Webapps
+#### Webapps
 
 This class configures CAS, configures the "protected" URLs that will require CAS login, and maps any servlets to URLs.
 
@@ -201,7 +201,7 @@ public class ServletModule extends AbstractServletModule {
 }
 ```
 
-### Services
+#### Services
 
 The class configures Jersey with the list of packages in which to look for REST resources as follows:
 
@@ -216,6 +216,18 @@ public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPer
 
 }
 ```
+
+## Data access objects
+
+We put data access objects in `org.eurekaclinical.<name>.service.dao`.
+
+## Entities
+
+We put JPA entities in `org.eurekaclinical.<name>.service.entity`.
+
+## REST Resources
+
+We put REST resources in `org.eurekaclinical.<name>.service.resource`.
 
 # Testing
 
