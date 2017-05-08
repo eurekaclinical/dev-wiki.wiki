@@ -1,7 +1,12 @@
 We use GitHub for version control and code reviews for all Eureka! Clinical projects. Our workflow is to have one central, upstream repository, which consists of a stable version of the code, and individual developer forks, which are used for developing new features until they are ready. The upstream repositories are in the https://github.com/eurekaclinical organization. The developer forks are in each developer's own GitHub account. This page provides instructions for creating projects and forking them.
 
 # Forking an existing Git repository
-Most commonly, you will want to fork an existing Eureka! Clinical repository, which can either be the upstream copy or another developer's. On GitHub, this is simple. Go to the upstream repository main page, and click 'Fork' on the upper-right-hand side of the screen. This will create a copy of the repository in your personal GitHub account. Now, the developer can clone the original repo as upstream, and set the local copy as origin:
+Most commonly, you will want to fork an existing Eureka! Clinical repository, which can either be the upstream copy or another developer's. On GitHub, this is simple:
+
+* Go to the upstream repository main page
+* Click 'Fork' on the upper-right-hand side of the screen. 
+
+This will create a copy of the repository in your personal GitHub account. Now, the developer can clone the original repo as upstream, and set the local copy as origin:
 ```
 # Back on user's local machine
 $ git clone https://github.com/eurekaclinical/project
