@@ -10,7 +10,7 @@ Both will auto-create a project that follows the conventions described below.
 # Project structure
 
 ## Project naming
-Projects are named in all-lowercase letters, with dashes between words. Infrastructural projects begin with `eureka clinical-`. Projects that are specific to your site might be named according to your own convention, such as beginning with the site's name, e.g., `emory-`.
+Projects are named in all-lowercase letters, with dashes between words. Infrastructural projects begin with `eurekaclinical-`. Projects that are specific to your site might be named according to your own convention, such as beginning with the site's name, e.g., `emory-`.
 
 ## Projects that compose a microservice
 Eureka! Clinical microservices are split in up to four components, each a separate project:
