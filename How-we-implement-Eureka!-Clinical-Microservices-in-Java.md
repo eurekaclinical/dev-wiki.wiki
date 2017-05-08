@@ -18,7 +18,7 @@ Eureka! Clinical microservices are split in up to four components, each a separa
 * `eurekaclinical-<name>-service`: the REST services that the microservice provides. `name` is the name of the microservice in all-lowercase, and `service` identifies the project as providing REST APIs.
 * `eurekaclinical-<name>-webapp`: any user-facing web pages that the microservice provides, and a proxy servlet that provides access to any REST APIs that the webapp calls. `name` is the name of the service in all-lowercase, and `webapp` identifies the project as providing web pages.
 * `eurekaclinical-<name>-common`: any common code that the webapp and the service projects share. `name` is the name of the microservice in all-lowercase, and `common` identifies the project as providing common code.
-* `eurekaclinical-<name>-client`: POJOs that correspond to the JSON objects that are specified by the REST APIs, and client classes that provide a simple way for Java programs to access the REST APIs provided by the microservice. `name` is the name of the microservice in all-lowercase, and `client` identifies the project as providing REST API clients and communication objects.
+* `eurekaclinical-<name>-client`: POJOs that correspond to the JSON objects that are specified by the REST APIs, and client classes that provide a simple way for Java programs to access the REST APIs provided by the microservice. `name` is the name of the microservice in all-lowercase, and `client` identifies the project as providing REST API clients and communication objects. Client projects should have minimal additional dependencies so as to have minimal impact on projects that depend on them.
 
 # Version control
 We use GitHub for version control and code reviews, and to make our projects available to the public.
@@ -223,7 +223,10 @@ public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPer
 The `PACKAGE_NAMES` field should contain a semicolon-delimited list of packages that contain REST resource classes. Extend `AbstractAuthorizingJerseyServletModuleWithPersist` if your service has REST APIs that access a database using JPA. If your service has no database layer, instead extend `org.eurekaclinical.common.config.AbstractAuthorizingJerseyServletModule`.
 
 ### ContextListener.java
-This servlet context listener should extend `com.google.inject.servlet.GuiceServletContextListener`. For a webapp, it must contain the following at a minimum:
+This servlet context listener should extend `com.google.inject.servlet.GuiceServletContextListener`. 
+
+#### Webapps
+For a webapp, it must contain the following at a minimum:
 
 ```
 import org.eurekaclinical.common.config.InjectorSupport;
@@ -261,6 +264,7 @@ public class ContextListener extends GuiceServletContextListener {
 
 The getInjector method creates the AppModule and the ServletModule, and it creates the Guice injector. It also manages the lifecycle of the client for the corresponding service.
 
+#### Services
 The listener for services is a little different in that it sets up JPA persistence for the REST resources:
 
 ```
@@ -293,13 +297,13 @@ public class UserAgreementContextListener extends GuiceServletContextListener {
 ```
 
 ## Data access objects
-We put data access objects in `org.eurekaclinical.<name>.service.dao`. For each DAO, we create an interface that extends `org.eurekaclinical.standardapis.dao.Dao`, and we create a corresponding class that implements the interface and extends `org.eurekaclinical.standardapis.dao.GenericDao`. The name of the class is that of the interface, prefixed with `Jpa`.
+We put data access objects in the microservice's service project in the package `org.eurekaclinical.<name>.service.dao`. For each DAO, we create an interface that extends `org.eurekaclinical.standardapis.dao.Dao`, and we create a corresponding class that implements the interface and extends `org.eurekaclinical.standardapis.dao.GenericDao`. The name of the class is that of the interface, prefixed with `Jpa`.
 
 ## Entities
-We put JPA entities in `org.eurekaclinical.<name>.service.entity`.
+We put JPA entities in the microservice's service project in the package `org.eurekaclinical.<name>.service.entity`.
 
 ## REST resources
-We put REST resources in `org.eurekaclinical.<name>.service.resource`.
+We put REST resources in the microservice's service project in the package `org.eurekaclinical.<name>.service.resource`.
 
 Eureka! Clinical REST resources accept and return JSON. We put the REST communication objects in a separate `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client.comm` package, and we make the service project depend on the client project.
 
