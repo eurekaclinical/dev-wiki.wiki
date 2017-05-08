@@ -229,7 +229,7 @@ We put JPA entities in `org.eurekaclinical.<name>.service.entity`.
 
 We put REST resources in `org.eurekaclinical.<name>.service.resource`.
 
-Eureka! Clinical REST resources accept and return JSON.
+Eureka! Clinical REST resources accept and return JSON. We put the REST communication objects in a separate `eurekaclinical-<name>-client` project, and we make the service project depend on the client project.
 
 # Testing
 
