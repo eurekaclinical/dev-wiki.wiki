@@ -137,6 +137,8 @@ bind(CasEurekaClinicalProperties.class).toInstance(this.properties); //for speci
 bind(EurekaClinicalUserAgreementProxyClient.class).toInstance(this.client); //for calling the corresponding service
 ```
 
+### Service bindings
+
 Typical services will bind the following at a minimum:
 
 ```
@@ -148,6 +150,8 @@ bind(new TypeLiteral<UserDao<UserEntity>>() {}).to(<service-specific data access
 bind(new TypeLiteral<UserDao<? extends org.eurekaclinical.standardapis.entity.UserEntity<? extends org.eurekaclinical.standardapis.entity.RoleEntity>>>() {}).to(<service-specific data access object for users>.class);
 bind(new TypeLiteral<RoleDao<RoleEntity>>() {}).to(<service-specific data access object for roles>.class);
 ```
+
+## ServletModule.java
 
 # Testing
 
