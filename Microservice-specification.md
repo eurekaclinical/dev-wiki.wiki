@@ -33,11 +33,5 @@ Eureka! Clinical provides a set of standard capabilities that should always be i
 
 * `/destroy-session`: destroys any active session for this webapp.
 
-
-# Log file
-The log file name follows the convention `ec-<name>-<component>`, where `<name>` is the name of the service in all-lowercase, and `<component>` is `service` or `webapp`.
-
-For microservices that are specific to a deployment, you may replace the `ec` prefix with another prefix that describes the deployment, for example, the name of your organization.
-
 # The client
 TODO
