@@ -17,6 +17,13 @@ If there is nothing specified after the noun, then the REST API returns a list o
 ### Get one
 REST APIs of the format /noun/{number}, where {number} is a number, return the object uniquely identified by that number, or a 404 status code if not found or if authorization failed.
 
+### Post one
+REST APIs of the format /noun/, return a URI uniquely identifying by the created object. If successful, they return a 201 status code.
+
+### Put one
+
+### Delete one
+
 ### Get one by name
 REST APIs of the format /noun/byname/{name}, where {name} is a string, return the object uniquely identified by that name, or a 404 status code if not found or if authorization failed.
 
