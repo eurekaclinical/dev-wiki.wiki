@@ -209,6 +209,8 @@ If the component implements role-based authorization, make `ServletModule` exten
 The class configures Jersey with the list of packages in which to look for REST resources as follows:
 
 ```
+import org.eurekaclinical.common.config.AbstractAuthorizingJerseyServletModuleWithPersist;
+...
 public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPersist {
 
     private static final String PACKAGE_NAMES = "org.eurekaclinical.<name>.service.resource";
@@ -219,6 +221,8 @@ public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPer
 
 }
 ```
+
+Extending AbstractAuthorizingJerseyServletModuleWithPersist is appropriate for services that have REST APIs and access a database through JPA. If your service has no database layer, instead extend `org.eurekaclinical.common.config.AbstractAuthorizingJerseyServletModule`.
 
 ## Data access objects
 
