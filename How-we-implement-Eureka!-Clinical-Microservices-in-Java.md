@@ -119,13 +119,12 @@ Every webapp and service component has a class that implements `CasEurekaClinica
 
 Configuration goes in the `org.eurekaclinical.<name>.<component>.config` package.
 
-Guice should be configured in three classes in this package:
+There are three classes that must appear in this package:
 
 ### AppModule.java
 This class extends `com.google.inject.AbstractModule.java` and binds all injected classes and interfaces. 
 
 #### Webapp bindings
-
 Typical webapps will bind the following at a minimum:
 
 ```
