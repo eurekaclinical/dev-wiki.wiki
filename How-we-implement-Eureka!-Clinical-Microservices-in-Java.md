@@ -226,12 +226,18 @@ The `PACKAGE_NAMES` field should contain a semicolon-delimited list of packages 
 
 ### ContextListener.java
 
-This servlet context listener should extend `com.google.inject.servlet.GuiceServletContextListener`. It must contain the following at a minimum:
+This servlet context listener should extend `com.google.inject.servlet.GuiceServletContextListener`. For a webapp, it must contain the following at a minimum:
 
 ```
+import org.eurekaclinical.common.config.InjectorSupport;
+import com.google.inject.Injector;
+import com.google.inject.Module;
+import com.google.inject.servlet.GuiceServletContextListener;
+import javax.servlet.ServletContextEvent;
+...
 public class ContextListener extends GuiceServletContextListener {
 
-    private final <Name><Component>Properties properties = new <Name><Component>Properties();
+    private final <Name>WebappProperties properties = new <Name>WebappProperties();
     private InjectorSupport injectorSupport;
     private EurekaClinical<Name>ProxyClient client = new EurekaClinical<Name>ProxyClient(this.properties.getServiceUrl());
     
@@ -256,6 +262,39 @@ public class ContextListener extends GuiceServletContextListener {
     public void contextDestroyed(ServletContextEvent servletContextEvent) {
         super.contextDestroyed(servletContextEvent);
         this.client.close();
+    }
+}
+```
+
+The getInjector method creates the AppModule and the ServletModule, and it creates the Guice injector. It also manages the lifecycle of the client for the corresponding service.
+
+The listener for services is a little different in that it sets up JPA persistence for the REST resources:
+
+```
+import org.eurekaclinical.common.config.InjectorSupport;
+import com.google.inject.Injector;
+import com.google.inject.Module;
+import com.google.inject.persist.jpa.JpaPersistModule;
+import com.google.inject.servlet.GuiceServletContextListener;
+
+public class UserAgreementContextListener extends GuiceServletContextListener {
+
+    private static final String JPA_UNIT = "<name>-service-jpa-unit";
+    private final <Name>ServiceProperties properties = new <Name>ServiceProperties();
+    private InjectorSupport injectorSupport;
+
+    @Override
+    protected Injector getInjector() {
+        if (this.injectorSupport == null) {
+            this.injectorSupport = new InjectorSupport(
+                    new Module[]{
+                        new AppModule(),
+                        new ServletModule(this.properties),
+                        new JpaPersistModule(JPA_UNIT)
+                    },
+                    this.properties);
+        }
+        return this.injectorSupport.getInjector();
     }
 }
 ```
