@@ -1,5 +1,7 @@
 # Quick start
 
+We implement Eureka! Clinical microservices in Java. We support JDK 8 only.
+
 We provide maven archetypes to build the two primary components of most Eureka! Clinical microservices, the webapp and the service. For details on how to use them, see the README.md file for the following projects:
 
 * Webapp archetype: https://github.com/eurekaclinical/eurekaclinical-webapp-archetype
@@ -418,4 +420,3 @@ Configuration for log4j. This has one line that passes logs to java.util.logging
 ```
 org.apache.commons.logging.Log=org.apache.commons.logging.impl.Jdk14Logger
 ```
-
