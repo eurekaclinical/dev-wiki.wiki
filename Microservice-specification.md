@@ -30,7 +30,7 @@ Eureka! Clinical provides a set of standard capabilities that should always be i
 `/logout`: destroys the webapp's session, and triggers a redirect either to the CAS logout URL or to any specified URL (will not log the user out of CAS).
 
 ## Getting a session
-`/protected/get-session`: assuming the user already has an active CAS session, this call will get a session for this webapp.
+`/protected/get-session`: assuming the user already has an active CAS session, this call gets a session for this webapp, creating one if necessary.
 
 ## Destroying a session
 `/destroy-session`: destroys any active session for this webapp.
