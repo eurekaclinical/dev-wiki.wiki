@@ -13,16 +13,17 @@ $ exit
 This will create a bare clone of the source repository in the developer's personal repo directory. Now, the developer can clone this new repo as origin:
 ```
 # Back on user's local machine
-$ git clone user@git.cci.emory.edu:/opt/git/user/project.git
+$ git clone https://github.com/eurekaclinical/project
 ...
 $ cd project
+$ git remote add origin https://github.com/user/project.git
 $ git remote -v
-origin    user@git.cci.emory.edu:/opt/git/user/project.git (fetch)
-origin    user@git.cci.emory.edu:/opt/git/user/project.git (push)
+origin    https://github.com/user/project.git (fetch)
+origin    https://github.com/user/project.git (push)
 ```
 Finally, the developer can add the upstream remote, or any others:
 ```
-$ git remote add upstream user@git.cci.emory.edu:/opt/git/aiw/project.git
+$ git remote add upstream https://github.com/eurekaclinical/project.git
 $ git remote -v
 origin    user@git.cci.emory.edu:/opt/git/user/project.git (fetch)
 origin    user@git.cci.emory.edu:/opt/git/user/project.git (push)
