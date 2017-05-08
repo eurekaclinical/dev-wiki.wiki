@@ -16,7 +16,7 @@ Projects are named in all-lowercase with dashes between words. Infrastructural p
 Eureka! Clinical microservices are split in up to four components, each a separate project:
 
 * `eurekaclinical-<name>-service`: the REST services that the microservice provides. `name` is the name of the service in all-lowercase.
-* `eurekaclinical-<name>-webapp`: any user-facing web pages that the microservice provides, and a proxy servlet that provides access to the microservice's REST APIs. `name` is the name of the service in all-lowercase.
+* `eurekaclinical-<name>-webapp`: any user-facing web pages that the microservice provides, and a proxy servlet that provides access to any REST APIs that the webapp calls. `name` is the name of the service in all-lowercase.
 * `eurekaclinical-<name>-common`: any common code that the webapp and the service projects share. `name` is the name of the service in all-lowercase.
 * `eurekaclinical-<name>-client`: POJOs that correspond to the JSON objects that are specified by the REST APIs, and client classes that provide a simple way for Java programs to access the REST APIs provided by the microservice. `name` is the name of the service in all-lowercase.
 
