@@ -21,19 +21,19 @@ Eureka! Clinical provides a set of standard capabilities that should always be i
 # The webapp
 
 ## Proxying
-`/proxy-resource`
+`/proxy-resource`: the part of the URL following `/proxy-resource` is passed to a proxy, which forwards the call to a REST service.
 
 ## Logging in
-`/protected/login`
+`/protected/login`: triggers a redirect to CAS according to the CAS version 2 protocol.
 
 ## Logging out
-`/logout`
+`/logout`: destroys the webapp's session, and triggers a redirect either to the CAS logout URL or to any specified URL (will not log the user out of CAS).
 
 ## Getting a session
-`/protected/get-session`
+`/protected/get-session`: assuming the user already has an active CAS session, this call will get a session for this webapp.
 
 ## Destroying a session
-`/destroy-session`
+`/destroy-session`: destroys any active session for this webapp.
 
 
 # Log file
