@@ -579,7 +579,7 @@ The following profile will do the same for an Eureka! Clinical webapp (replace r
 Notice how it copies the corresponding service's changelog-master.xml file so that an h2 database can be created.
 
 # Database schema specification
-The database schema that is used by the service is specified as a liquibase changelog file in XML format. In the compiled warfile, it is found at `WEB-INF/classes/dbmigration/changelog-master.xml`. The `databaseChangeLog` tag should be as follows, which sets the API version to 3.3 and sets a logical file path:
+The database schema that is used by the service is specified as a liquibase changelog file in XML format. In the source package, its path should be `src/main/resources/dbmigration/changelog-master.xml`. In the compiled warfile, its path should be `WEB-INF/classes/dbmigration/changelog-master.xml`. The `databaseChangeLog` tag should be as follows, which sets the API version to 3.3 and sets a logical file path:
 ```
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" 
                    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
