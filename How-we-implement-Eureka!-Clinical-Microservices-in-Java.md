@@ -28,7 +28,7 @@ Every project has a GitHub repository in the eurekaclinical organization, and yo
 The latest changes go into the `master` branch of both repositories. Once there is a non-alpha, non-beta release, we create a `release-branch` branch that tracks changes to the release branch. We call the local tracking branch of upstream master `upstream-master`.
 
 # Framework
-We do not use an off-the-shelf web application framework. Rather, we compose our own using the following best of breed components:
+We compose our own framework using the following best of breed components:
 * Google Guice 3.0 (dependency injection)
 * Jersey 1.17.1 (REST)
 * Hibernate 5.0.6.Final (object-relational mapping)
@@ -41,7 +41,7 @@ Where possible, instead of accessing these components directly, we call them thr
 * JSR-330 (standard @Inject and @Provider annotations)
 
 # Build system
-We use the maven build system and provide various dependencies and parent poms to simply setting up a project. We use it to deploy releases to Maven central, which our Ansible provisioning scripts uses during the installation process. Maven central places requirements on what must be in the pom (or one of its parent poms). The following pom will set everything up correctly:
+We use the maven build system and provide various dependencies and parent poms to allow easy setup of a project. We use maven to deploy releases to Maven central, which our Ansible provisioning scripts uses during the installation process. Maven central places requirements on what must be in the pom (or one of its parent poms). The following pom will set everything up correctly:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
