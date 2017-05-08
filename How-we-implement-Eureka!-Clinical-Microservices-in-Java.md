@@ -10,6 +10,8 @@ Both will auto-create a project that follows the conventions described below.
 # Microservice naming
 Microservices are named in all-lowercase with dashes between words. Infrastructural microservices begin with `eurekaclinical-`. Microservices that are specific to your site might be named according to your own convention, such as beginning with the site's name, e.g., `emory-`.
 
+In the text below, when you see `<name>`, replace with the microservice name. When you see `<Name>`, replace with the same name but with dashes omitted and words in camel case.
+
 # Project structure
 
 ## Projects that compose a microservice
