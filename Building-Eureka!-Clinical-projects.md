@@ -1,11 +1,11 @@
-#Prerequisites
+# Prerequisites
 * Mac or Linux with 8GB of RAM or higher. 16GB is preferred. Windows may work too, but we do not develop on it.
 * Oracle Java 8. In theory, OpenJDK 8 should also work, but we do not test on it.
 * Maven 3.2.5 or greater.
 * An internet connection.
 * An Oracle.com developer account.
 
-#One-time configuration
+# One-time configuration
 * Set the Java heap size for maven to 4GB. In your `$HOME/.bash_profile`, add the following line:
 ```
 export MAVEN_OPTS='-Xmx4g -XX:MaxPermSize=128m'
@@ -40,13 +40,13 @@ Open a new terminal window for the change to take effect. If you are trying to b
 </servers>
 ```
 
-#Building
+# Building
 From a terminal, in the project directory, run `mvn clean install`. After simple file edits that do not involve adding or removing files, you can usually get away with running `mvn install` instead.
 
-#Testing
+# Testing
 Aside from the usual unit tests, we support running many of the projects in an embedded tomcat for testing purposes. After building, the typical command to run is `mvn tomcat7:run -Ptomcat`. The service and or website will be available at https://localhost:8443, and logging will go to the console. If you did not clean the project before building, you may have to delete the contents of `target/tomcat/webapps` before starting tomcat in order for your changes to take effect.
 
-#Troubleshooting
+# Troubleshooting
 
 ##PKIX path building failed error
 
