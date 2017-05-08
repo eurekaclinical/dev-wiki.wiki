@@ -114,7 +114,9 @@ New components should adopt the package name `org.eurekaclinical.<name>`. If the
 
 # Configuration
 
-Guice should be configured in two classes in the `org.eurekaclinical.<name>.config` package:
+Configuration goes in the `org.eurekaclinical.<name>.config` package.
+
+Guice should be configured in two classes in this package:
 
 ## AppModule.java
 This class extends `com.google.inject.AbstractModule.java` and binds all injected classes and interfaces. 
