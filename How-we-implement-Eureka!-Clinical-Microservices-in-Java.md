@@ -130,6 +130,9 @@ The general package layout for webapp projects is as follows:
 * `org.eurekaclinical.<name>.webapp.props` (Application properties)
 * `org.eurekaclinical.<name>.webapp.servlet` (Servlets)
 
+The general package layout for client projects is as follows:
+* `org.eurekaclinical.<name>.client` (The client classes)
+* `org.eurekaclinical.<name>.client.comm` (REST communication POJOs)
 ## Application properties
 Every webapp and service component has a class that implements `CasEurekaClinicalProperties` and specifies properties that may be put in the component's `application.properties` file. The class goes in `org.eurekaclinical.<name>.<component>.props`. Typical uses of properties include specifying the URLs for the CAS server or Eureka! Clinical services.
 
