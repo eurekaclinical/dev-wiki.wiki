@@ -11,13 +11,6 @@ The noun of a Eureka! Clinical REST API is always plural. For example, an API th
 
 Eureka! Clinical REST resources accept and return JSON.
 
-## Standard APIs
-Eureka! Clinical provides a set of standard capabilities that should always be implemented using the same REST APIs. They are:
-
-### User profiles
-
-### User roles
-
 # The webapp
 
 ## Special URLs
@@ -33,5 +26,8 @@ Eureka! Clinical provides a set of standard capabilities that should always be i
 
 * `/destroy-session`: destroys any active session for this webapp.
 
-# The client
-TODO
+# Standard behaviors
+Eureka! Clinical provides a set of standard behaviors that should always be implemented using the same REST APIs. They are:
+
+## Users and roles
+
