@@ -202,6 +202,8 @@ public class ServletModule extends AbstractServletModule {
 }
 ```
 
+If the component implements role-based authorization, make `ServletModule` extend `org.eurekaclinical.common.config.AbstractAuthorizingServletModule` instead.
+
 #### Services
 
 The class configures Jersey with the list of packages in which to look for REST resources as follows:
