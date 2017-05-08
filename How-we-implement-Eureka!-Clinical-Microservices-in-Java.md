@@ -108,7 +108,11 @@ Replace `<artifact id>` with the artifact id of the project. Note that we specif
 
 # Java packages
 
-New components should adopt the package name `org.eurekaclinical.<name>.<component>`. If the name has dashes, omit them in the package name. The component should be `webapp`, `service`, `client`, or `common`.
+New microservices should adopt the package name `org.eurekaclinical.<name>.<component>`. If the name has dashes, omit them in the package name. The component should be `webapp`, `service`, `client`, or `common`.
+
+## Application properties
+
+Every webapp and service component has a class that implements `CasEurekaClinicalProperties` and specifies properties that may be put in the component's `application.properties` file. The class goes in `org.eurekaclinical.<name>.<component>.props`.
 
 ## Configuration
 
@@ -223,13 +227,13 @@ We put data access objects in `org.eurekaclinical.<name>.service.dao`. For each 
 
 We put JPA entities in `org.eurekaclinical.<name>.service.entity`.
 
-## REST Resources
+## REST resources
 
 We put REST resources in `org.eurekaclinical.<name>.service.resource`.
 
 Eureka! Clinical REST resources accept and return JSON. We put the REST communication objects in a separate `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client.comm` package, and we make the service project depend on the client project.
 
-## REST Clients
+## REST clients
 
 We implement two Java classes for other projects to call a service's REST APIs. The classes go in the `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client` package. Both classes extend `org.eurekaclinical.common.comm.clients.EurekaClinicalClient`. The classes are:
 
