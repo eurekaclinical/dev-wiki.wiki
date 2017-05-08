@@ -158,7 +158,7 @@ bind(new TypeLiteral<RoleDao<RoleEntity>>() {}).to(<service-specific data access
 ```
 
 ### ServletModule.java
-This class extends `com.google.inject.AbstractModule.java` and replaces the web.xml.
+This class extends `com.google.inject.AbstractModule.java` and replaces the web.xml. Your own custom servlet bindings go in the `setupServlets` method.
 
 #### Webapps
 This class configures CAS and maps servlets to URLs.
