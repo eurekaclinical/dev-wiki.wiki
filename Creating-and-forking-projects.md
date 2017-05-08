@@ -1,6 +1,6 @@
 The git workflow the AIW team has chosen is to have one central, upstream repository, which consists of a stable version of the code, and individual developer forks, which are used for developing new features until they are ready. This page provides instructions for creating projects and forking them.
 
-# Forking an Existing Git Repository
+# Forking an existing Git repository
 Most commonly, developers will want to fork an existing repository, which can either be the upstream copy or another developer's. In order to do so, the developer makes a server-side, bare clone of the source repository:
 ```
 $ ssh user@git.cci.emory.edu
@@ -42,7 +42,7 @@ Now, you can push to upstream/master from upstream-master with:
 git push upstream upstream-master:master
 ```
 
-# Creating a New Git Repository
+# Creating a new Git repository
 The process for creating a new git repo differs depending on whether it will be a shared repo or an individual repo. For individual repos, find your user directory on git.cci.emory.edu in /opt/git, and initialize a bare git repository:
 ```
 # From local machine
