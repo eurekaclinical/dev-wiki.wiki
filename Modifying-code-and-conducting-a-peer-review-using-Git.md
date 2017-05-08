@@ -30,7 +30,7 @@ After the code is modified, and works with the latest codebase, submit a pull re
 git fetch origin pull/ID/head:BRANCHNAME
 ```
 * Switch to the new branch that is based on this pull request:
-``
+```
 git checkout BRANCHNAME
 ```
 At this point, you can do anything you want with the branch. You can review code, or build and run it.
