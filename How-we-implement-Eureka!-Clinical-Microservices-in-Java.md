@@ -303,7 +303,7 @@ The following maven profile will setup embedded tomcat to run an Eureka! Clinica
                 </plugins>
             </build>
         </profile>
-``` 
+```
 
 This profile assumes that the following directories and files are in your project's `/src/main/resources` directory:
 * tomcat-eureka-config
