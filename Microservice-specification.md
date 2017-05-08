@@ -11,7 +11,7 @@ The noun of a Eureka! Clinical REST API is always plural. For example, an API th
 
 Eureka! Clinical REST resources accept and return envelope-free JSON. Here are some conventions to follow when constructing REST APIs for Eureka! Clinical:
 
-#### Get all
+### Get all
 If there is nothing specified after the noun, then the REST API returns a list of all objects to which the user is authorized to see.
 
 ### Get one
