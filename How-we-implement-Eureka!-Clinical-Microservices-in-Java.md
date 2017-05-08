@@ -9,6 +9,10 @@ Both will auto-create a project that follows the conventions described below.
 
 # Project structure
 
+## Project naming
+Projects are named in all-lowercase letters, with dashes between words.
+
+## Projects that compose a microservice
 Eureka! Clinical microservices are split in up to four components, each a separate project:
 
 * `eurekaclinical-<name>-service`: the REST services that the microservice provides. `name` is the name of the service in all-lowercase.
@@ -18,15 +22,15 @@ Eureka! Clinical microservices are split in up to four components, each a separa
 
 For microservices that are specific to a deployment, you may replace the `eurekaclinical` prefix with another prefix that describes the deployment, for example, the name of your organization.
 
-# GitHub
+# Version control
+We use GitHub for version control and code reviews, and to make our projects available to the public.
 
-When creating a project, create two GitHub repositories in the eurekaclinical organization and in your own GitHub account. We call the former `upstream`, and we call the latter `origin`. The latter is mainly for you to backup your code changes that are not yet ready to contribute to the upstream repository.
+Every project has a GitHub repository in the eurekaclinical organization, and you should have a copy in your own GitHub account. We call the former `upstream`, and we call the latter `origin`. The latter is mainly for you to backup your code changes that are not yet ready to contribute to the upstream repository.
 
 The latest changes go into the `master` branch of both repositories. Once there is a non-alpha, non-beta release, we create a `release-branch` branch that tracks changes to the release branch. We call the local tracking branch of upstream master `upstream-master`.
 
 # Framework
-
-We do not use an off-the-shelf web application framework. Rather, we compose our own using the following major components:
+We do not use an off-the-shelf web application framework. Rather, we compose our own using the following best of breed components:
 * Google Guice 3.0 (dependency injection)
 * Jersey 1.17.1 (REST)
 * Hibernate 5.0.6.Final (object-relational mapping)
@@ -39,7 +43,6 @@ Where possible, instead of accessing these components directly, we call them thr
 * JSR-330 (standard @Inject and @Provider annotations)
 
 # Build system
-
 We use the maven build system and provide various dependencies and parent poms to simply setting up a project. We use it to deploy releases to Maven central, which our Ansible provisioning scripts uses during the installation process. Maven central places requirements on what must be in the pom (or one of its parent poms). The following pom will set everything up correctly:
 
 ```
@@ -107,17 +110,17 @@ We use the maven build system and provide various dependencies and parent poms t
 
 Replace `<artifact id>` with the artifact id of the project. Note that we specify version numbers of dependencies as properties, which makes them easier to locate and change.
 
-# Java packages
+# Public code release
+We release our projects on Maven Central. We follow Maven's recommended versioning scheme (see http://maven.apache.org/maven-release/maven-release-plugin/).
 
+# Java packages
 New microservices should adopt the package name `org.eurekaclinical.<name>.<component>`. If the name has dashes, omit them in the package name. The component should be `webapp`, `service`, `client`, or `common`.
 
 ## Application properties
-
-Every webapp and service component has a class that implements `CasEurekaClinicalProperties` and specifies properties that may be put in the component's `application.properties` file. The class goes in `org.eurekaclinical.<name>.<component>.props`.
+Every webapp and service component has a class that implements `CasEurekaClinicalProperties` and specifies properties that may be put in the component's `application.properties` file. The class goes in `org.eurekaclinical.<name>.<component>.props`. Typical uses of properties include specifying the URLs for the CAS server or Eureka! Clinical services.
 
 ## Configuration
-
-Configuration goes in the `org.eurekaclinical.<name>.<component>.config` package.
+The wiring together of Guice, Jersey, JPA, etc. is done in the `org.eurekaclinical.<name>.<component>.config` package.
 
 There are three classes that must appear in this package:
 
@@ -142,7 +145,6 @@ bind(EurekaClinicalUserAgreementProxyClient.class).toInstance(this.client); //fo
 ```
 
 #### Service bindings
-
 Typical services will bind the following at a minimum:
 
 ```
@@ -156,11 +158,9 @@ bind(new TypeLiteral<RoleDao<RoleEntity>>() {}).to(<service-specific data access
 ```
 
 ### ServletModule.java
-
 This class extends `com.google.inject.AbstractModule.java` and replaces the web.xml.
 
 #### Webapps
-
 This class configures CAS, configures the "protected" URLs that will require CAS login, and maps any servlets to URLs.
 
 ```
@@ -204,7 +204,6 @@ public class ServletModule extends AbstractServletModule {
 If the component implements role-based authorization, make `ServletModule` extend `org.eurekaclinical.common.config.AbstractAuthorizingServletModule` instead.
 
 #### Services
-
 The class configures Jersey with the list of packages in which to look for REST resources as follows:
 
 ```
@@ -224,7 +223,6 @@ public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPer
 The `PACKAGE_NAMES` field should contain a semicolon-delimited list of packages that contain REST resource classes. Extend `AbstractAuthorizingJerseyServletModuleWithPersist` if your service has REST APIs that access a database using JPA. If your service has no database layer, instead extend `org.eurekaclinical.common.config.AbstractAuthorizingJerseyServletModule`.
 
 ### ContextListener.java
-
 This servlet context listener should extend `com.google.inject.servlet.GuiceServletContextListener`. For a webapp, it must contain the following at a minimum:
 
 ```
@@ -295,28 +293,23 @@ public class UserAgreementContextListener extends GuiceServletContextListener {
 ```
 
 ## Data access objects
-
 We put data access objects in `org.eurekaclinical.<name>.service.dao`. For each DAO, we create an interface that extends `org.eurekaclinical.standardapis.dao.Dao`, and we create a corresponding class that implements the interface and extends `org.eurekaclinical.standardapis.dao.GenericDao`. The name of the class is that of the interface, prefixed with `Jpa`.
 
 ## Entities
-
 We put JPA entities in `org.eurekaclinical.<name>.service.entity`.
 
 ## REST resources
-
 We put REST resources in `org.eurekaclinical.<name>.service.resource`.
 
 Eureka! Clinical REST resources accept and return JSON. We put the REST communication objects in a separate `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client.comm` package, and we make the service project depend on the client project.
 
 ## REST clients
-
 We implement two Java classes for other projects to call a service's REST APIs. The classes go in the `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client` package. Both classes extend `org.eurekaclinical.common.comm.clients.EurekaClinicalClient`. The classes are:
 
 * `EurekaClinical<Name>ProxyClient.java`: intended to be used by the webapp's proxy servlet and by other Java applications, it directly calls the REST services provided by the service project. `Name` is the name of the service in camel case.
 * `EurekaClinical<Name>Client.java`: intended to be used by client HTML pages, it calls the REST services via the proxy URL provided by the webapp. `Name` is the name of the service in camel case.
 
 # Testing
-
 The following maven profile will setup embedded tomcat to run an Eureka! Clinical service on your own computer with embedded tomcat and an h2 database:
 
 ```
