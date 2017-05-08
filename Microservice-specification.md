@@ -9,7 +9,7 @@ REST APIs that are protected by CAS are all on the `/api/protected/` path. REST 
 
 The noun of a Eureka! Clinical REST API is always plural. For example, an API that accesses user profile information would be called `/api/protected/users` not `/api/protected/user`.
 
-Eureka! Clinical REST resources accept and return JSON.
+Eureka! Clinical REST resources accept and return envelope-free JSON.
 
 # The webapp
 
