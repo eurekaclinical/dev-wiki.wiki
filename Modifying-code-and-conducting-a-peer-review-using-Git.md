@@ -30,7 +30,7 @@ The peer reviewer will review the changes online and ask questions through GitHu
 * Find the ID number of the pull request. This is the sequence of digits right after the pull request's title.
 * Fetch the reference to the pull request based on its ID number, creating a new branch in the process:
 ```
-git fetch origin pull/ID/head:BRANCHNAME
+git fetch upstream pull/ID/head:BRANCHNAME
 ```
 * Switch to the new branch that is based on this pull request:
 ```
