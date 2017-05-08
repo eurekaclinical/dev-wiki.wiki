@@ -174,12 +174,11 @@ import org.eurekaclinical.common.servlet.ProxyServlet;
 ...
 public class ServletModule extends AbstractServletModule {
     
-    private static final String CONTAINER_PATH = "/site/*";
     private static final String CONTAINER_PROTECTED_PATH = "/protected/*";
     private final <application properties> properties;
 
     public ServletModule(<application properties> inProperties) {
-        super(inProperties, CONTAINER_PATH, CONTAINER_PROTECTED_PATH);
+        super(inProperties, CONTAINER_PROTECTED_PATH);
         this.properties = inProperties;
     }
     
