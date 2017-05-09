@@ -25,10 +25,10 @@ Status codes:
 * Any other error: 500.
 
 ### GET one
-Path description: REST APIs of the format `/noun/{number}`, where `{number}` is a number.
+Path description: REST APIs of the format `/noun/{id}`, where `{id}` is a number or a string that uniquely identifies an object.
 
 Response body:
-* Success: the object uniquely identified by `{number}` (type application/json).
+* Success: the object uniquely identified by `{id}` (type application/json).
 * Error status: description of the reason for the error code (optional).
 
 Status codes:
@@ -53,6 +53,9 @@ Status codes:
 * Invalid query parameters: 412.
 * Requester does not accept content type application/json: 406.
 * Any other error: 500.
+
+Comments:
+This convention is used when there is both a numerical id and a string that both uniquely identify an object.
 
 ### POST one
 Path description: REST APIs of the format `/noun`.
