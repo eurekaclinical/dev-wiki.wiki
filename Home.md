@@ -9,3 +9,4 @@ If you want to contribute to the project, also take a look at the following:
 * Read about how to make your code easy to test by following the instructions in [[Running microservices in embedded Tomcat for testing|Running microservices in embedded Tomcat for testing]].
 * Review [[Creating and forking projects|Creating and forking projects]] for how to use GitHub to get a copy of a Eureka! Clinical project or how to create a new project.
 * Learn about our git-based workflow for modifying code and performing code reviews at [[Modifying code and conducting a peer review using Git|Modifying code and conducting a peer review using Git]].
+* Read the documentation on the [[Eureka! Clinical main website|http://eurekaclinical.org]].
