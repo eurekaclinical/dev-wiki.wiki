@@ -20,7 +20,8 @@ Response body:
 
 Status codes:
 * Success: 200.
-* Forbidden (not authorized): 403.
+* Invalid query parameters: 412.
+* Requester does not accept content type application/json: 406.
 
 ### GET one
 Path description: REST APIs of the format `/noun/{number}`, where `{number}` is a number.
