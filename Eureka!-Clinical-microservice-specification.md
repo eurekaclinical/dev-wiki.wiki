@@ -72,7 +72,7 @@ Response body:
 * Error status: description of the reason for the error code (optional).
 
 Status codes:
-* Success: 200.
+* Success: 204.
 * JSON in the POST body is invalid: 400.
 * Invalid query parameters: 412.
 
