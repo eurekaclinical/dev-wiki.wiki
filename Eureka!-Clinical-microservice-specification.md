@@ -60,6 +60,28 @@ REST APIs of the format `/noun/byname/{name}`, where `{name}` is a string.
 #### Comments
 This convention is used when there is both a numerical id and a string that both uniquely identify an object.
 
+### GET many
+This convention uses a POST call to retrieve one or more objects at a time. This type of API is not strictly RESTful, but in some cases it is substantially more efficient to retrieve multiple objects in one call rather than execute one call per object.
+
+#### Path description
+REST APIs of the format `/noun`.
+
+#### Request body
+Unique identifiers, one per line (content type text/plain).
+
+#### Response body
+* Success: a list of the objects specified in the request body that could be found (type application/json).
+* Error status: description of the reason for the error code (optional).
+
+#### Status codes
+#### Status codes
+* Success: 200.
+* Request body is invalid: 400.
+* Invalid query parameters: 412.
+* The request body is not text/plain: 415.
+* Requester does not accept content type application/json: 406.
+* Any other error: 500.
+
 ### POST one
 #### Path description
 REST APIs of the format `/noun`.
