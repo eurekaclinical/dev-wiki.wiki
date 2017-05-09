@@ -15,7 +15,7 @@ Eureka! Clinical REST resources accept and return envelope-free JSON. Here are s
 REST APIs of the format `/noun`
 
 Response body:
-* Success: a list of all objects to which the user is authorized to see
+* Success: a list of all objects to which the user is authorized to see (type application/json)
 * Error status: description of the reason for the error code (optional)
 
 Status codes:
@@ -26,31 +26,40 @@ Status codes:
 REST APIs of the format `/noun/{number}`, where `{number}` is a number, return the object uniquely identified by that number.
 
 Response body:
-* Success: the object uniquely identified by `{number}`
-* Error status: description of the reason for the error code (optional)
+* Success: the object uniquely identified by `{number}` (type application/json).
+* Error status: description of the reason for the error code (optional).
 
 Status codes:
-* Success: 200
-* Not found: 404
-* Forbidden (not authorized): 403 or 404, depending on sensitivity of the information
-* Invalid query parameters: 412
+* Success: 200.
+* Not found: 404.
+* Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
+* Invalid query parameters: 412.
 
 ### POST one
-REST APIs of the format `/noun`, return a URI uniquely identifying by the created object. 
+REST APIs of the format `/noun`
+
+Request body: The object to be created (type application/json).
 
 Response body:
-* Success: URI that uniquely identifies the created object
-* Error status: description of the reason for the error code (optional)
+* Success: URI that uniquely identifies the created object.
+* Error status: description of the reason for the error code (optional).
 
 Status codes:
-* Success: 201
-* JSON in the POST body is invalid: 400
+* Success: 201.
+* JSON in the POST body is invalid: 400.
 
 ### PUT one
 REST APIs of the format `/noun/{number}` updates the uniquely specified object.
+
+Request body: The object to be updated (type application/json).
+
+Response body:
+* Success: none.
+* Error status: description of the reason for the error code (optional).
+
+Status codes:
 * Success: 200
 * JSON in the POST body is invalid: 400
-
 
 ### DELETE one
 REST APIs of the format `/noun/{number}` delete the uniquely specified object. If successful, they return a 200 status code. If not found or if the user is not authorized, a 404 status code is returned.
