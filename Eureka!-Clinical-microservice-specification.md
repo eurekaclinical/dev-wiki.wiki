@@ -22,6 +22,7 @@ Status codes:
 * Success: 200.
 * Invalid query parameters: 412.
 * Requester does not accept content type application/json: 406.
+* Any other error: 500.
 
 ### GET one
 Path description: REST APIs of the format `/noun/{number}`, where `{number}` is a number.
@@ -36,6 +37,7 @@ Status codes:
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
 * Invalid query parameters: 412.
 * Requester does not accept content type application/json: 406.
+* Any other error: 500.
 
 ### GET one by name
 Path description: REST APIs of the format `/noun/byname/{name}`, where `{name}` is a string.
@@ -50,6 +52,7 @@ Status codes:
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
 * Invalid query parameters: 412.
 * Requester does not accept content type application/json: 406.
+* Any other error: 500.
 
 ### POST one
 Path description: REST APIs of the format `/noun`.
@@ -66,6 +69,7 @@ Status codes:
 * Invalid query parameters: 412.
 * The request body is not JSON: 415.
 * Requester does not accept content type application/json: 406.
+* Any other error: 500.
 
 ### PUT one
 Path description: REST APIs of the format `/noun/{number}` updates the uniquely specified object.
@@ -81,6 +85,7 @@ Status codes:
 * JSON in the request body is invalid: 400.
 * Invalid query parameters: 412.
 * The request body is not JSON: 415.
+* Any other error: 500.
 
 ### DELETE one
 Path description: REST APIs of the format `/noun/{number}` delete the uniquely specified object. 
@@ -94,6 +99,7 @@ Status codes:
 * Not found: 404.
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
 * Invalid query parameters: 412.
+* Any other error: 500.
 
 ### Protecting an API
 REST APIs that are protected by CAS are all on the `/api/protected/` path. REST APIs that are not protected by CAS are all on the `/api/` path.
