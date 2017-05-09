@@ -26,13 +26,14 @@ REST APIs of the format `/noun`.
 * Any other error: 500.
 
 ### GET one
-Path description: REST APIs of the format `/noun/{id}`, where `{id}` is a number or a string that uniquely identifies an object.
+#### Path description
+REST APIs of the format `/noun/{id}`, where `{id}` is a number or a string that uniquely identifies an object.
 
-Response body:
+#### Response body
 * Success: the object uniquely identified by `{id}` (type application/json).
 * Error status: description of the reason for the error code (optional).
 
-Status codes:
+#### Status codes
 * Success: 200.
 * Not found: 404.
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
@@ -41,13 +42,14 @@ Status codes:
 * Any other error: 500.
 
 ### GET one by name
-Path description: REST APIs of the format `/noun/byname/{name}`, where `{name}` is a string.
+#### Path description
+REST APIs of the format `/noun/byname/{name}`, where `{name}` is a string.
 
-Response body:
+#### Response body
 * Success: the object uniquely identified by `{name}` (type application/json).
 * Error status: description of the reason for the error code (optional).
 
-Status codes:
+#### Status codes
 * Success: 200.
 * Not found: 404.
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
@@ -55,19 +57,21 @@ Status codes:
 * Requester does not accept content type application/json: 406.
 * Any other error: 500.
 
-Comments:
+#### Comments
 This convention is used when there is both a numerical id and a string that both uniquely identify an object.
 
 ### POST one
-Path description: REST APIs of the format `/noun`.
+#### Path description
+REST APIs of the format `/noun`.
 
-Request body: The object to be created (type application/json).
+#### Request body
+The object to be created (type application/json).
 
-Response body:
+#### Response body
 * Success: URI that uniquely identifies the created object.
 * Error status: description of the reason for the error code (optional).
 
-Status codes:
+#### Status codes
 * Success: 201.
 * JSON in the request body is invalid: 400.
 * Invalid query parameters: 412.
