@@ -15,13 +15,22 @@ Eureka! Clinical REST resources accept and return envelope-free JSON. Here are s
 If there is nothing specified after the noun, then the REST API returns a list of all objects to which the user is authorized to see.
 
 ### GET one
-REST APIs of the format `/noun/{number}`, where `{number}` is a number, return the object uniquely identified by that number, or a 404 status code if not found or if authorization failed.
+REST APIs of the format `/noun/{number}`, where `{number}` is a number, return the object uniquely identified by that number.
+* Success: 200
+* Not found or lack authorization to access: 404
+* Request is invalid: 412
 
 ### POST one
-REST APIs of the format `/noun`, return a URI uniquely identifying by the created object. If successful, they return a 201 status code.
+REST APIs of the format `/noun`, return a URI uniquely identifying by the created object. 
+Status codes:
+* Success: 201
+* JSON in the POST body is invalid: 400
 
 ### PUT one
-REST APIs of the format `/noun/{number}` updates the uniquely specified object. If successful, they return a 200 status code. If not found or if the user is not authorized, a 404 status code is returned.
+REST APIs of the format `/noun/{number}` updates the uniquely specified object.
+* Success: 200
+* JSON in the POST body is invalid: 400
+
 
 ### DELETE one
 REST APIs of the format `/noun/{number}` delete the uniquely specified object. If successful, they return a 200 status code. If not found or if the user is not authorized, a 404 status code is returned.
