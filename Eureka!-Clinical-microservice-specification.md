@@ -84,7 +84,7 @@ Response body:
 * Error status: description of the reason for the error code (optional).
 
 Status codes:
-* Success: 200.
+* Success: 204.
 * Not found: 404.
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
 * Invalid query parameters: 412.
