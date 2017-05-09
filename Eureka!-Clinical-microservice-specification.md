@@ -7,7 +7,7 @@ The service provides REST APIs. All microservices have a service component.
 
 ## REST APIs
 
-### Basic conventions
+### Overview
 The noun of a Eureka! Clinical REST API is always plural. For example, an API that accesses user profile information would be called `/api/protected/users` not `/api/protected/user`.
 
 Eureka! Clinical REST resources accept and return envelope-free JSON. Here are some REST API calls that a Eureka! Clinical service may support:
