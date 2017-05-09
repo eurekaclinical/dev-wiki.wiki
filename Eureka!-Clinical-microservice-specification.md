@@ -27,7 +27,7 @@ REST APIs of the format `/noun`.
 
 ### GET one
 #### Path description
-REST APIs of the format `/noun/{id}`, where `{id}` is a number or a string that uniquely identifies an object.
+REST APIs of the format `/noun/{id}`, where `{id}` is a number or a string that uniquely identifies an object. The id should be a number except for read-only legacy data sources that might only have string identifiers.
 
 #### Response body
 * Success: the object uniquely identified by `{id}` (type application/json).
