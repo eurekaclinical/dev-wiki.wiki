@@ -148,7 +148,7 @@ REST APIs that are protected by CAS are all on the `/api/protected/` path. REST 
 
 * `/logout`: destroys the webapp's session, and triggers a redirect either to the CAS logout URL or to any specified URL (will not log the user out of CAS). Implementing this call is not necessary if the user workflow is such that the user will never log out through this webapp.
 
-* `/protected/get-session`: assuming the user already has an active CAS session, this call gets a session for this webapp, creating one if necessary.
+* `/protected/get-session`: assuming the user already has an active CAS session, this call gets a session for this webapp, creating one if necessary. This call returns a cookie containing the session's unique identifier.
 
 * `/destroy-session`: destroys any active session for this webapp.
 
