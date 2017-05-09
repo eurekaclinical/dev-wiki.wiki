@@ -12,7 +12,7 @@ The noun of a Eureka! Clinical REST API is always plural. For example, an API th
 Eureka! Clinical REST resources accept and return envelope-free JSON. Here are some conventions to follow when constructing REST APIs for Eureka! Clinical:
 
 ### GET all
-REST APIs of the format `/noun`
+Path description: REST APIs of the format `/noun`.
 
 Response body:
 * Success: a list of all objects to which the user is authorized to see (type application/json)
@@ -23,7 +23,7 @@ Status codes:
 * Forbidden (not authorized): 403
 
 ### GET one
-REST APIs of the format `/noun/{number}`, where `{number}` is a number, return the object uniquely identified by that number.
+Path description: REST APIs of the format `/noun/{number}`, where `{number}` is a number.
 
 Response body:
 * Success: the object uniquely identified by `{number}` (type application/json).
@@ -35,8 +35,21 @@ Status codes:
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
 * Invalid query parameters: 412.
 
+### GET one by name
+Path description: REST APIs of the format `/noun/byname/{name}`, where `{name}` is a string.
+
+Response body:
+* Success: the object uniquely identified by `{name}` (type application/json).
+* Error status: description of the reason for the error code (optional).
+
+Status codes:
+* Success: 200.
+* Not found: 404.
+* Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
+* Invalid query parameters: 412.
+
 ### POST one
-REST APIs of the format `/noun`
+Path description: REST APIs of the format `/noun`.
 
 Request body: The object to be created (type application/json).
 
@@ -47,9 +60,10 @@ Response body:
 Status codes:
 * Success: 201.
 * JSON in the POST body is invalid: 400.
+* Invalid query parameters: 412.
 
 ### PUT one
-REST APIs of the format `/noun/{number}` updates the uniquely specified object.
+Path description: REST APIs of the format `/noun/{number}` updates the uniquely specified object.
 
 Request body: The object to be updated (type application/json).
 
@@ -58,14 +72,22 @@ Response body:
 * Error status: description of the reason for the error code (optional).
 
 Status codes:
-* Success: 200
-* JSON in the POST body is invalid: 400
+* Success: 200.
+* JSON in the POST body is invalid: 400.
+* Invalid query parameters: 412.
 
 ### DELETE one
-REST APIs of the format `/noun/{number}` delete the uniquely specified object. If successful, they return a 200 status code. If not found or if the user is not authorized, a 404 status code is returned.
+Path description: REST APIs of the format `/noun/{number}` delete the uniquely specified object. 
 
-### GET one by name
-REST APIs of the format `/noun/byname/{name}`, where `{name}` is a string, return the object uniquely identified by that name, or a 404 status code if not found or if authorization failed.
+Response body:
+* Success: none.
+* Error status: description of the reason for the error code (optional).
+
+Status codes:
+* Success: 200.
+* Not found: 404.
+* Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
+* Invalid query parameters: 412.
 
 ### Protecting an API
 REST APIs that are protected by CAS are all on the `/api/protected/` path. REST APIs that are not protected by CAS are all on the `/api/` path.
