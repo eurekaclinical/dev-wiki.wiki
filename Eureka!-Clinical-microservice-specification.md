@@ -74,7 +74,6 @@ Unique identifiers, one per line (content type text/plain).
 * Error status: description of the reason for the error code (optional).
 
 #### Status codes
-#### Status codes
 * Success: 200.
 * Request body is invalid: 400.
 * Invalid query parameters: 412.
