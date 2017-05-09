@@ -59,7 +59,7 @@ Response body:
 
 Status codes:
 * Success: 201.
-* JSON in the POST body is invalid: 400.
+* JSON in the request body is invalid: 400.
 * Invalid query parameters: 412.
 
 ### PUT one
@@ -73,7 +73,7 @@ Response body:
 
 Status codes:
 * Success: 204.
-* JSON in the POST body is invalid: 400.
+* JSON in the request body is invalid: 400.
 * Invalid query parameters: 412.
 
 ### DELETE one
