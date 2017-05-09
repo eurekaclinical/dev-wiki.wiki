@@ -12,13 +12,14 @@ The noun of a Eureka! Clinical REST API is always plural. For example, an API th
 Eureka! Clinical REST resources accept and return envelope-free JSON. Here are some conventions to follow when constructing REST APIs for Eureka! Clinical:
 
 ### GET all
-Path description: REST APIs of the format `/noun`.
+#### Path description
+REST APIs of the format `/noun`.
 
-Response body:
+#### Response body
 * Success: a list of all objects to which the user is authorized to see (type application/json)
 * Error status: description of the reason for the error code (optional)
 
-Status codes:
+#### Status codes
 * Success: 200.
 * Invalid query parameters: 412.
 * Requester does not accept content type application/json: 406.
