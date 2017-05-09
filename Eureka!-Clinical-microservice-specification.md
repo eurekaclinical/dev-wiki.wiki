@@ -156,3 +156,4 @@ REST APIs that are protected by CAS are all on the `/api/protected/` path. REST 
 Eureka! Clinical provides a set of standard behaviors that should always be implemented using the same REST APIs. They are:
 
 ## Users and roles
+TODO
