@@ -9,7 +9,7 @@ All microservices that have protected resources for which access requires that t
 ### Basic conventions
 The noun of a Eureka! Clinical REST API is always plural. For example, an API that accesses user profile information would be called `/api/protected/users` not `/api/protected/user`.
 
-Eureka! Clinical REST resources accept and return envelope-free JSON. Here are some REST API calls that a Eureka! Clinical service may employ:
+Eureka! Clinical REST resources accept and return envelope-free JSON. Here are some REST API calls that a Eureka! Clinical service may support:
 
 ### GET all
 #### Path description
