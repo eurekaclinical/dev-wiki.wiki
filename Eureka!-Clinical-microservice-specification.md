@@ -3,6 +3,7 @@
 All microservices that have protected resources for which access requires that the user has logged in must implement version 2 of the CAS protocol, described at https://apereo.github.io/cas/5.0.x/protocol/CAS-Protocol-V2-Specification.html.
 
 # The service
+The service provides REST APIs. All microservices have a service component.
 
 ## REST APIs
 
@@ -138,6 +139,7 @@ REST APIs that are protected by CAS are all on the `/api/protected/` path. REST 
 
 
 # The webapp
+The webapp is an optional component of a microservice and serves web pages. It calls a service component for any data management and/or server-side processing.
 
 ## Special URLs
 
