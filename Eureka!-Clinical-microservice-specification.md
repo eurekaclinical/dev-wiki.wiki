@@ -19,8 +19,8 @@ Response body:
 * Error status: description of the reason for the error code (optional)
 
 Status codes:
-* Success: 200
-* Forbidden (not authorized): 403
+* Success: 200.
+* Forbidden (not authorized): 403.
 
 ### GET one
 Path description: REST APIs of the format `/noun/{number}`, where `{number}` is a number.
