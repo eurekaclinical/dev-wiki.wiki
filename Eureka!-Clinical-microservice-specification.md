@@ -14,14 +14,30 @@ Eureka! Clinical REST resources accept and return envelope-free JSON. Here are s
 ### GET all
 If there is nothing specified after the noun, then the REST API returns a list of all objects to which the user is authorized to see.
 
+Status codes:
+* Success: 200
+* Forbidden (not authorized): 403
+
 ### GET one
 REST APIs of the format `/noun/{number}`, where `{number}` is a number, return the object uniquely identified by that number.
+
+Response body:
+* Success: the object uniquely identified by `{number}`
+* Error status: description of the reason for the error code (optional)
+
+Status codes:
 * Success: 200
-* Not found or lack authorization to access: 404
-* Request is invalid: 412
+* Not found: 404
+* Forbidden (not authorized): 403 or 404, depending on sensitivity of the information
+* Invalid query parameters: 412
 
 ### POST one
 REST APIs of the format `/noun`, return a URI uniquely identifying by the created object. 
+
+Response body:
+* Success: URI that uniquely identifies the created object
+* Error status: description of the reason for the error code (optional)
+
 Status codes:
 * Success: 201
 * JSON in the POST body is invalid: 400
