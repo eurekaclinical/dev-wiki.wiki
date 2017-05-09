@@ -34,6 +34,7 @@ Status codes:
 * Not found: 404.
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
 * Invalid query parameters: 412.
+* Requester does not accept content type application/json: 406.
 
 ### GET one by name
 Path description: REST APIs of the format `/noun/byname/{name}`, where `{name}` is a string.
@@ -47,6 +48,7 @@ Status codes:
 * Not found: 404.
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
 * Invalid query parameters: 412.
+* Requester does not accept content type application/json: 406.
 
 ### POST one
 Path description: REST APIs of the format `/noun`.
@@ -61,6 +63,8 @@ Status codes:
 * Success: 201.
 * JSON in the request body is invalid: 400.
 * Invalid query parameters: 412.
+* The request body is not JSON: 415.
+* Requester does not accept content type application/json: 406.
 
 ### PUT one
 Path description: REST APIs of the format `/noun/{number}` updates the uniquely specified object.
@@ -75,6 +79,7 @@ Status codes:
 * Success: 204.
 * JSON in the request body is invalid: 400.
 * Invalid query parameters: 412.
+* The request body is not JSON: 415.
 
 ### DELETE one
 Path description: REST APIs of the format `/noun/{number}` delete the uniquely specified object. 
