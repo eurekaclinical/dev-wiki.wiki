@@ -80,15 +80,17 @@ The object to be created (type application/json).
 * Any other error: 500.
 
 ### PUT one
-Path description: REST APIs of the format `/noun/{number}` updates the uniquely specified object.
+#### Path description
+REST APIs of the format `/noun/{number}` updates the uniquely specified object.
 
-Request body: The object to be updated (type application/json).
+#### Request body
+The object to be updated (type application/json).
 
-Response body:
+#### Response body
 * Success: none.
 * Error status: description of the reason for the error code (optional).
 
-Status codes:
+#### Status codes
 * Success: 204.
 * JSON in the request body is invalid: 400.
 * Invalid query parameters: 412.
@@ -96,13 +98,14 @@ Status codes:
 * Any other error: 500.
 
 ### DELETE one
-Path description: REST APIs of the format `/noun/{number}` delete the uniquely specified object. 
+#### Path description
+REST APIs of the format `/noun/{number}` delete the uniquely specified object. 
 
-Response body:
+#### Response body
 * Success: none.
 * Error status: description of the reason for the error code (optional).
 
-Status codes:
+#### Status codes
 * Success: 204.
 * Not found: 404.
 * Forbidden (not authorized): 403 or 404, depending on sensitivity of the information.
