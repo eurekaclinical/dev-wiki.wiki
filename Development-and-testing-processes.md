@@ -2,8 +2,8 @@
 * Develop code in the code editor of our choice, following the coding guidelines and requirements. Write unit tests for your code, and make sure all of the tests pass.
 * Conduct system tests of the specific project being changed, using synthetic data. The development environment is entirely free of actual patient data. Make at least some of the system tests automated, and all tests must pass. For Java code, for some tests you can launch the project in embedded tomcat to test manually. 
 * Submit a pull request containing your changes.
-* Get your pull request reviewed and approved by the project owner.
-* Project owner merges your pull request.
+* Project owner reviews your pull request, and either asks for changes or approves it.
+* Once approved, project owner merges your pull request.
 * Project owner creates an alpha or beta release.
 * Project owner announces release to project team.
 * Project owners of any dependent projects update and re-release their projects if they depend on the newly released project.
