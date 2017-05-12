@@ -1,7 +1,7 @@
 This document describes the steps needed to ask for, and to perform a peer review on source code for any Eureka! Clinical project.  For this document, we will use the Eureka! Clinical Analytics codebase as an example.
 
 # Requester process
-After the code is modified, and works with the latest codebase, submit a pull request to GitHub.  
+After the code is modified and works with the latest codebase, submit a pull request to GitHub.  
 
 # Project owner process
 The project owner will review the changes online and ask questions through GitHub's commenting mechanism. The reviewer may merge the request or ask for additional changes. 
