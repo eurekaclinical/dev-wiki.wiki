@@ -48,7 +48,7 @@ Aside from the usual unit tests, we support running many of the projects in an e
 
 # Troubleshooting
 
-##PKIX path building failed error
+## PKIX path building failed error
 
 The following error can appear if your connection to the internet is through a proxy:
 ```
