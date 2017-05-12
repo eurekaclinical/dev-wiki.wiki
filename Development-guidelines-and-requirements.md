@@ -13,7 +13,7 @@ Configure a global .gitignore to ignore any IDE-specific files or other files th
 * To conduct system tests of the specific project being changed, we use synthetic data. Our development environment is entirely free of actual patient data.
 * We submit a pull request containing our changes.
 * The pull request is peer reviewed.
-* The pull request is merged, potentially after requesting changes.
+* The pull request is merged after making any requested changes.
 * We create an alpha or beta release. For Java code, we release it to Maven Central using maven.
 * We update the current development branch of the provisioning project to depend on the new release.
 * We release a new alpha or beta version of provisioning.
