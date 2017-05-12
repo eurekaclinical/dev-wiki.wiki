@@ -13,7 +13,7 @@ We use semantic versioning, which creates version numbers with the format MAJOR.
 * The MINOR version when you add functionality in a backwards-compatible manner.
 * The PATCH version when you make backwards-compatible bug fixes (optional).
 
-# Java versioning
+# Releasing Java projects
 ## Java semantic versioning
 Maven supports semantic versioning, and adds to it a convention for specifying alpha, beta and pre-release version. Version numbers have the format MAJOR.MINOR[.PATCH][-TYPE-ATTEMPT]. The last part is optional and only used to identify that the version is not necessarily final. We use the following type values:
 * Alpha: the project is not yet feature complete for the planned final release.
@@ -52,6 +52,20 @@ The `release:perform` step requires requires some pre-configuration:
 </profile>
 ```
 3) All set!
+
+# Releasing Web client projects
+These instructions are for any project that contains only web pages, javascript, CSS, etc.
+
+## Web client semantic versioning
+Follow the same convention as for Java, described above.
+
+## Web client release tools
+After all changes are committed to upstream, tag the commit you want to release with the version number. The name of the tag should contain just the version number. The provisioning project will pull a release directly from GitHub using its APIs, which automatically bundle the repository as an archive file.
+
+# Releasing Python projects
+## Python project semantic versioning
+The version is specified in the `setup.py` file according to the convention described in [[PEP 440|https://www.python.org/dev/peps/pep-0440/]]. 
+
 
 # After the release
 If you have created a final major release for the first time, make sure that you create a branch called `release-branch` starting from the commit immediately after the one tagged with the release version. For Java code released using maven, the commit comment will be something like `[maven-release plugin] prepare for next development iteration`. All minor and patch releases with the same major release number are developed on the `release-branch`. Synchronized those changes with upstream master as appropriate.
