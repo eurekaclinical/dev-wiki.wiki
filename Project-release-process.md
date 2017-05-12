@@ -1,6 +1,9 @@
 # Responsibilities
 The release process is performed by the project owner. Every project has a primary owner and a backup owner.
 
+# Approvals
+The project owner approves alpha and beta releases. Andrew approves final releases.
+
 # Release frequency
 We release any time changes are made to a project that require integration testing with other projects.
 
