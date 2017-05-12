@@ -5,7 +5,7 @@
 * Project owner reviews your pull request, and either asks for changes or approves it.
 * Once approved, project owner merges your pull request.
 * Project owner creates an alpha or beta release.
-* Project owner announces release to project team. The announcement should summarize the change description(s) provided in the pull requests.
+* Project owner announces release to project team on the `aiwdev` mailing list. The announcement should summarize the change description(s) provided in the pull requests.
 * Project owners of any dependent projects update and re-release their projects if they depend on the newly released project.
 * Provisioning owner updates the current development branch of the provisioning project to depend on the new release(s).
 * Provisioning owner releases a new alpha or beta version of provisioning.
