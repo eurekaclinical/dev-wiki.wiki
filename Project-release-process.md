@@ -28,7 +28,7 @@ We use the maven:release plugin as follows:
 3) Run `mvn release:prepare`. Answer the prompts for the release version number and the next SNAPSHOT release.
 4) Run `mvn release:perform` to publish the release to Maven Central.
 
-The `release:perform` step requires requires some pre-configuration:
+The `release:perform` step requires some pre-configuration:
 1) Install and configure Gnu Privacy Guard (GPG) on your workstation.
 2) Create a server profile in `~/.m2/settings.xml` with your Maven Central credentials as follows:
 ```
