@@ -11,3 +11,5 @@ $ git rebase upstream-master # pull in all the changes from upstream
 $ git checkout -b bugfix # create a "bugfix" branch, and change to it
 $ vi ImportantObject.java # make changes to the code
 ```
+
+Note, we have structured Eureka! Clinical such that you do not need to checkout and build any dependencies for the actual project that you are modifying. For Java code, the build process will pull any dependencies automatically from Maven Central.
