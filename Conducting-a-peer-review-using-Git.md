@@ -2,7 +2,9 @@ This document describes the steps needed to ask for, and to perform a peer revie
 
 After the code is modified, and works with the latest codebase, submit a pull request to GitHub.  
 
-The peer reviewer will review the changes online and ask questions through GitHub's commenting mechanism. The reviewer may merge the request or ask for additional changes. The reviewer may also test the changes, if needed, as follows:
+The project owner will review the changes online and ask questions through GitHub's commenting mechanism. The reviewer may merge the request or ask for additional changes. 
+
+As the reviewer, if you want to test the changes in the pull request, do the following:
 
 * Find the ID number of the pull request. This is the sequence of digits right after the pull request's title.
 * Fetch the reference to the pull request based on its ID number, creating a new branch in the process:
