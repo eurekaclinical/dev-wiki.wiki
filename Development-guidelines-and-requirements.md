@@ -8,7 +8,7 @@
 # .gitignore
 Configure a global .gitignore to ignore any IDE-specific files or other files that are specific to your machine. While each project has its own .gitignore, we reserve it just for byproducts of the maven build process.
 
-# Progression of our software through development, unit testing and system testing
+# Progression of our software through development and testing
 * We develop code in the code editor of our choice. We write unit tests for our code.
 * To conduct system tests of the specific project being changed, we use synthetic data. Our development environment is entirely free of actual patient data.
 * We submit a pull request containing our changes.
