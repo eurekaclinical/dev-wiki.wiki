@@ -1,4 +1,4 @@
-This document describes the steps needed to ask for, and to perform a peer review on source code for any Eureka! Clinical project.  For this document, we will use the Eureka! Clinical Analytics codebase as an example.
+This document describes the steps needed to ask for, and to perform a peer review on source code for any Eureka! Clinical project.
 
 # Requester process
 First, make sure your copy of the codebase contains the latest code from upstream:
