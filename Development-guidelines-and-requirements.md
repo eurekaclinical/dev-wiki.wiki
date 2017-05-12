@@ -19,4 +19,4 @@ Configure a global .gitignore to ignore any IDE-specific files or other files th
 * We release a new alpha or beta version of provisioning.
 * We update the current development branch of the vagrant project to depend on the new provisioning release.
 * We build VMs to conduct an initial round of integration testing and validation of the new changes.
-* We provision the changes to our QA environment, which is HIPAA compliant and supports testing with real data. We conduct integration testing and validation with live data
+* We provision the changes to our QA environment, which is HIPAA compliant and supports testing with real data. We conduct integration testing and validation with live data.
