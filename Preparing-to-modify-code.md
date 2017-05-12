@@ -10,12 +10,4 @@ $ git checkout master # change to personal fork's master branch
 $ git rebase upstream-master # pull in all the changes from upstream
 $ git checkout -b bugfix # create a "bugfix" branch, and change to it
 $ vi ImportantObject.java # make changes to the code
-$ git checkout upstream-master # change to the local branch that tracks upstream master
-$ git pull # update to the latest upstream
-$ git checkout master # change to the person master branch
-$ git rebase upstream-master # update the personal fork master to latest upstream
-$ git checkout bugfix # back in the "bugfix" branch
-$ git rebase master # pull in any changes since the "bugfix" branch was started
-$ # if rebase is fine, perform QA to make sure the fix works with latest code
-$ # if rebase fails, fix conflicts and make a new commit in the "bugfix" branch
 ```
