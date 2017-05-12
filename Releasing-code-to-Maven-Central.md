@@ -1,0 +1,1 @@
+For our Java projects, we release our code to Maven Central using maven.
