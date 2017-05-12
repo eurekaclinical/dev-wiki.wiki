@@ -11,7 +11,7 @@ $ git checkout bugfix # back in the "bugfix" branch
 $ git rebase master # pull in any changes since the "bugfix" branch was started
 $ # if rebase fails, fix conflicts and make a new commit in the "bugfix" branch
 ```
-Do final testing to make sure your fix works with the latest code. Then, submit a pull request to GitHub.
+Do final testing to make sure that your changes work with the latest code. Then, submit a pull request to GitHub.
 
 # Project owner process
 The project owner will review the changes online and ask questions through GitHub's commenting mechanism. The reviewer may merge the request or ask for additional changes. 
