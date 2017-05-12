@@ -4,8 +4,8 @@
 * Submit a pull request containing your changes.
 * Get your pull request reviewed and approved by the project owner.
 * Project owner merges your pull request.
-* Project owner creates an alpha or beta release. For Java code, release it to Maven Central using maven.
-* Announce release to project team.
+* Project owner creates an alpha or beta release.
+* Project owner announces release to project team.
 * Project owners of any dependent projects update and re-release their projects if they depend on the newly released project.
 * Provisioning owner updates the current development branch of the provisioning project to depend on the new release(s).
 * Provisioning owner releases a new alpha or beta version of provisioning.
