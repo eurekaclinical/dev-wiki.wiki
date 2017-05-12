@@ -16,3 +16,5 @@ Configure a global .gitignore to ignore any IDE-specific files or other files th
 * Units tests must not require any external servers like database servers.
 * If unit tests create temporary files, the temporary files must go in the operating system's standard temp directory.
 * Any temporary files must be cleaned up properly.
+* Unit tests should avoid putting multiple assertions within a single test. Ideally, there will be one assertion per test.
+* Unit tests involving data should do true data comparisons. They should not compare counts of records, which are hard to interpret when the counts are wrong, and are hard to update when the counts should change.
