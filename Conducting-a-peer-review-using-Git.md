@@ -13,7 +13,7 @@ $ # if rebase fails, fix conflicts and make a new commit in the "bugfix" branch
 ```
 Do final testing to make sure that your changes work with the latest code. Then, submit a pull request to GitHub.
 
-# Project owner process
+# Reviewer process
 The project owner will review the changes online and ask questions through GitHub's commenting mechanism. The reviewer may merge the request or ask for additional changes. 
 
 As the reviewer, if you want to test the changes in the pull request, do the following:
