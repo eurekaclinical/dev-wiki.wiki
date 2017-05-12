@@ -15,7 +15,8 @@ Configure a global .gitignore to ignore any IDE-specific files or other files th
 * The pull request is peer reviewed.
 * The pull request is merged after making any requested changes.
 * We create an alpha or beta release. For Java code, we release it to Maven Central using maven.
-* We update the current development branch of the provisioning project to depend on the new release.
+* We update and re-release any projects that depend on the newly released project.
+* We update the current development branch of the provisioning project to depend on the new release(s).
 * We release a new alpha or beta version of provisioning.
 * We update the current development branch of the vagrant project to depend on the new provisioning release.
 * We build VMs to conduct an initial round of integration testing and validation of the new changes.
