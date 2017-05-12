@@ -53,7 +53,7 @@ The `release:perform` step requires requires some pre-configuration:
 ```
 3) All set!
 
-# Releasing Web client projects
+# Releasing web client projects
 These instructions are for any project that contains only web pages, javascript, CSS, etc.
 
 ## Web client semantic versioning
