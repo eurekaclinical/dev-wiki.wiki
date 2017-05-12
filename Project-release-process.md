@@ -49,3 +49,6 @@ The `release:perform` step requires requires some pre-configuration:
 </profile>
 ```
 3) All set!
+
+# After the release
+If you have created a final major release for the first time, make sure that you create a branch called `release-branch` starting from the commit immediately after the one tagged with the release version. For Java code released using maven, the commit comment will be something like `[maven-release plugin] prepare for next development iteration`. All minor and patch releases with the same major release number are developed on the `release-branch`. Synchronized those changes with upstream master as appropriate.
