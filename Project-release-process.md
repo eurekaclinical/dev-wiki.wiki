@@ -61,7 +61,11 @@ These instructions are for any project that contains only web pages, javascript,
 Follow the same convention as for Java, described above.
 
 ## Web client release tools
-After all changes are committed to upstream, tag the commit you want to release with the version number. The name of the tag should contain just the version number. The provisioning project will pull a release directly from GitHub using its APIs, which automatically bundle the repository as an archive file.
+1) Update the README with the latest release number, and for final releases, describe changes.
+2) Commit all changes.
+3) Tag the commit you want to release with the version number. The name of the tag should contain just the version number. 
+
+The provisioning project will pull a release directly from GitHub using its APIs, which automatically bundle the repository as an archive file.
 
 # Releasing Python projects
 ## Python project semantic versioning
