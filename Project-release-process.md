@@ -23,7 +23,7 @@ ATTEMPT is incremented for each Alpha and Beta release.
 
 ## Java release tools
 We use the maven:release plugin as follows:
-1) Update the README with the latest release number, and for final releases, describe changes.
+1) Ensure the README is updated. For final releases, describe changes since the last final release.
 2) Commit all changes. The process will fail if there is any uncommitted code in your repo.
 3) Run `mvn clean install` to make sure the project builds successfully.
 4) Run `mvn release:prepare`. Answer the prompts for the release version number and the next SNAPSHOT release.
@@ -61,7 +61,7 @@ These instructions are for any project that contains only web pages, javascript,
 Follow the same convention as for Java, described above.
 
 ## Web client release tools
-1) Update the README with the latest release number, and for final releases, describe changes.
+1) Ensure the README is updated. For final releases, describe changes since the last final release.
 2) Commit all changes.
 3) Tag the commit you want to release with the version number. The name of the tag should contain just the version number. 
 
@@ -72,7 +72,7 @@ The provisioning project will pull a release directly from GitHub using its APIs
 The version is specified in the `setup.py` file according to the convention described in [[PEP 440|https://www.python.org/dev/peps/pep-0440/]].
 
 ## Python project release tools
-1) Update the README with the latest release number, and for final releases, describe changes.
+1) Ensure the README is updated. For final releases, describe changes since the last final release.
 2) Update the `setup.py` with the latest release number.
 3) Commit all changes.
 4) Tag the commit you want to release with the version number. The name of the tag should contain just the version number. 
