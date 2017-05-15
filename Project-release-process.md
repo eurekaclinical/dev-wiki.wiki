@@ -72,7 +72,11 @@ The provisioning project will pull a release directly from GitHub using its APIs
 The version is specified in the `setup.py` file according to the convention described in [[PEP 440|https://www.python.org/dev/peps/pep-0440/]].
 
 ## Python project release tools
-After all changes are committed to upstream, tag the commit you want to release with the version number. The name of the tag should contain just the version number. The provisioning project will pull a release directly from GitHub using its APIs, which automatically bundle the repository as an archive file.
+1) Update the README with the latest release number, and for final releases, describe changes.
+2) Commit all changes.
+3) Tag the commit you want to release with the version number. The name of the tag should contain just the version number. 
+
+The provisioning project will pull a release directly from GitHub using its APIs, which automatically bundle the repository as an archive file.
 
 # After the release
 If you have created a final major release for the first time, make sure that you create a branch called `release-branch` starting from the commit immediately after the one tagged with the release version. For Java code released using maven, the commit comment will be something like `[maven-release plugin] prepare for next development iteration`. All minor and patch releases with the same major release number are developed on the `release-branch`. Synchronized those changes with upstream master as appropriate.
