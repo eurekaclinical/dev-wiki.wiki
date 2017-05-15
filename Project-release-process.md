@@ -23,10 +23,11 @@ ATTEMPT is incremented for each Alpha and Beta release.
 
 ## Java release tools
 We use the maven:release plugin as follows:
-1) Commit all changes. The process will fail if there is any uncommitted code in your repo.
-2) Run `mvn clean install` to make sure the project builds successfully.
-3) Run `mvn release:prepare`. Answer the prompts for the release version number and the next SNAPSHOT release.
-4) Run `mvn release:perform` to publish the release to Maven Central.
+1) Update the README with the latest release number, and for final releases, describe changes.
+2) Commit all changes. The process will fail if there is any uncommitted code in your repo.
+3) Run `mvn clean install` to make sure the project builds successfully.
+4) Run `mvn release:prepare`. Answer the prompts for the release version number and the next SNAPSHOT release.
+5) Run `mvn release:perform` to publish the release to Maven Central.
 
 The `release:perform` step requires some pre-configuration:
 1) Install and configure Gnu Privacy Guard (GPG) on your workstation.
