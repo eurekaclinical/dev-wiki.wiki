@@ -73,6 +73,7 @@ The version is specified in the `setup.py` file according to the convention desc
 
 ## Python project release tools
 1) Update the README with the latest release number, and for final releases, describe changes.
+2) Update the `setup.py` with the latest release number.
 2) Commit all changes.
 3) Tag the commit you want to release with the version number. The name of the tag should contain just the version number. 
 
