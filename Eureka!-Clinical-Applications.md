@@ -6,7 +6,22 @@ Eureka! Clinical Analytics provides tools for electronic health record (EHR) phe
 
 ## Architecture
 The diagram below illustrates how Eureka! Clinical components are composed to form this application. Each component depends on the components underneath it in the stack.
+
 ![Eureka! Clinical Analytics components](https://github.com/eurekaclinical/dev-wiki/blob/master/images/Analytics%20components.png)
+
+Here are hyperlinks to the projects corresponding to each box:
+### Utility libraries (in light blue):
+* [[DataStore|https://github.com/eurekaclinical/datastore]]
+* [[Javautil|https://github.com/eurekaclinical/javautil]]
+* [[Scribe-up-ext|https://github.com/eurekaclinical/scribe-up-ext]]
+
+### Data processing (in gray):
+* [[Protempa|https://github.com/eurekaclinical/protempa]]
+* [[Data Source Backends|https://github.com/eurekaclinical/protempa/blob/master/protempa-framework/src/main/java/org/protempa/backend/dsb/DataSourceBackend.java]]
+* [[Destinations|https://github.com/eurekaclinical/protempa/blob/master/protempa-framework/src/main/java/org/protempa/dest/Destination.java]]
+* [[Knowledge Source Backends|https://github.com/eurekaclinical/protempa/blob/master/protempa-framework/src/main/java/org/protempa/backend/ksb/KnowledgeSourceBackend.java]]
+* [[Abstraction Finder|https://github.com/eurekaclinical/protempa/blob/master/protempa-framework/src/main/java/org/protempa/AbstractionFinder.java]]
+
 
 # Eureka! Clinical Integrated i2b2
 This customized version of i2b2 1.7.05 supports login using enterprise authentication systems such as CAS, LDAP and Shibboleth, and it provides for a fully automated user registration process that may include presenting the user with a data use agreement. It is deployed at Emory University for its i2b2 cohort discovery service.
