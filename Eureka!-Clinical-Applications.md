@@ -22,6 +22,10 @@ Here are hyperlinks to the projects corresponding to each box:
 * [[Knowledge Source Backends|https://github.com/eurekaclinical/protempa/blob/master/protempa-framework/src/main/java/org/protempa/backend/ksb/KnowledgeSourceBackend.java]]
 * [[Abstraction Finder|https://github.com/eurekaclinical/protempa/blob/master/protempa-framework/src/main/java/org/protempa/AbstractionFinder.java]]
 
+### Database schema (in red):
+* [[Backend schema|https://github.com/eurekaclinical/eureka/blob/master/eureka-protempa-etl/src/main/resources/dbmigration/changelog-master.xml]]
+* [[Services schema|https://github.com/eurekaclinical/eureka/blob/master/eureka-services/src/main/resources/dbmigration/changelog-master.xml]]
+* [[User account schema|https://github.com/eurekaclinical/eureka/blob/master/eurekaclinical-user-service/src/main/resources/dbmigration/changelog-master.xml]]
 
 # Eureka! Clinical Integrated i2b2
 This customized version of i2b2 1.7.05 supports login using enterprise authentication systems such as CAS, LDAP and Shibboleth, and it provides for a fully automated user registration process that may include presenting the user with a data use agreement. It is deployed at Emory University for its i2b2 cohort discovery service.
