@@ -28,7 +28,14 @@ Here are hyperlinks to the projects corresponding to each box:
 * [[User account schema|https://github.com/eurekaclinical/eurekaclinical-user-service/blob/master/src/main/resources/dbmigration/changelog-master.xml]]
 
 ### Authentication options (in white):
-See the [[cas-server|https://github.com/eurekaclinical/cas]] README for descriptions of how to enable various options. 
+See the [[cas-server README|https://github.com/eurekaclinical/cas/blob/master/README.md]] README for descriptions of how to enable various options.
+
+### APIs (in green):
+* [[eureka-protempa-etl REST API|https://github.com/eurekaclinical/eureka/blob/master/eureka-protempa-etl/README.md]]
+* [[eureka-services REST API|https://github.com/eurekaclinical/eureka/blob/master/eureka-services/README.md]]
+* [[CAS v2 API|https://apereo.github.io/cas/5.0.x/protocol/CAS-Protocol-V2-Specification.html]]
+* [[ec-user REST API|https://github.com/eurekaclinical/eurekaclinical-user-service/blob/master/README.md]]
+
 
 # Eureka! Clinical Integrated i2b2
 This customized version of i2b2 1.7.05 supports login using enterprise authentication systems such as CAS, LDAP and Shibboleth, and it provides for a fully automated user registration process that may include presenting the user with a data use agreement. It is deployed at Emory University for its i2b2 cohort discovery service.
