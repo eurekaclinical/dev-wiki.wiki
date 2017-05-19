@@ -47,7 +47,7 @@ See the [[cas-server README|https://github.com/eurekaclinical/cas/blob/master/RE
 * [[eureka-user-webapp proxy|https://github.com/eurekaclinical/eurekaclinical-user-webapp]]
 
 ### Clients (in purple):
-* [[Eureka! Clinical Analytics web client|https://github.com/eurekaclinical/eureka/blob/master/eureka-webapp/blob/master/src/main/webapp]]
+* [[Eureka! Clinical Analytics web client|https://github.com/eurekaclinical/eureka/tree/master/eureka-webapp/src/main/webapp]]
 * [[Python REST API client|https://github.com/eurekaclinical/eurekaclinical-python-client]]
 * [[Eureka! Clinical User web client|https://github.com/eurekaclinical/eurekaclinical-user-webapp/blob/master/src/main/webapp]]
 
