@@ -85,6 +85,9 @@ Here are hyperlinks to the projects corresponding to each box:
 * [[i2b2 Ont cell |https://www.i2b2.org/software/files/PDF/current/Ontology_Architecture.pdf]]
 * [[i2b2 CRC cell |https://www.i2b2.org/software/files/PDF/current/CRC_Architecture.pdf]]
 
+#### Authentication (in white)
+In many cases, deployments of Integrated i2b2 will want to delegate authentication to a site's Shibboleth provider. Because Shibboleth supports the CAS version 2 protocol, Integrated i2b2 can be integrated with Shibboleth easily.
+
 #### Webapp proxies (in dark blue)
 * [[ec-user-agreement-webapp proxy|https://github.com/eurekaclinical/eurekaclinical-user-agreement-webapp]]
 * [[ec-i2b2-integration-webapp proxy|https://github.com/eurekaclinical/eurekaclinical-i2b2-integration-webapp]]
