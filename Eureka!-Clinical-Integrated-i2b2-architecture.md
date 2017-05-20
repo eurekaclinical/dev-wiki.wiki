@@ -1,4 +1,5 @@
 The diagram below illustrates how Eureka! Clinical components are composed to form this application. Each component depends on the components underneath it in the stack.
+
 ![Eureka! Clinical Integrated i2b2 components](https://github.com/eurekaclinical/dev-wiki/blob/master/images/Integrated%20i2b2%20components.png)
 
 ### Components
