@@ -91,5 +91,6 @@ Here are hyperlinks to the projects corresponding to each box:
 * [[i2b2 services proxy|http://community.i2b2.org/wiki/display/webclient/i2b2+Web+Client+Documentation]]
 
 #### Web clients (in purple)
+* [[User agreement web client|https://github.com/eurekaclinical/eurekaclinical-user-agreement-webapp/tree/master/src/main/webapp]]
 * [[i2b2 web client|http://community.i2b2.org/wiki/display/webclient/i2b2+Web+Client+Documentation]]
 * [[i2b2 admin client|https://www.i2b2.org/software/files/PDF/current/FR_Installation_Guide.pdf]]
