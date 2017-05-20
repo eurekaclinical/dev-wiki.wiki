@@ -28,7 +28,7 @@ Here are hyperlinks to the projects corresponding to each box:
 * [[User account schema|https://github.com/eurekaclinical/eurekaclinical-user-service/blob/master/src/main/resources/dbmigration/changelog-master.xml]]
 
 ### Authentication options (in white):
-See the [[cas-server README|https://github.com/eurekaclinical/cas/blob/master/README.md]] README for descriptions of how to enable various options.
+See the [[cas-server README|https://github.com/eurekaclinical/cas/blob/master/README.md]] for descriptions of how to enable various options.
 
 ### APIs (in green):
 * [[eureka-protempa-etl REST API|https://github.com/eurekaclinical/eureka/blob/master/eureka-protempa-etl/README.md]]
