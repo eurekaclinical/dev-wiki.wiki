@@ -18,4 +18,4 @@ If you want to contribute to Eureka! Clinical projects, also take a look at the 
 * Review [[Creating and forking projects|Creating and forking projects]] for how to use GitHub to get a copy of a Eureka! Clinical project or how to create a new project.
 * Read the user documentation on the [[Eureka! Clinical main website|http://eurekaclinical.org]].
 * Read [[application architecture documentation|Eureka! Clinical application architecture]] for applications that we have built using Eureka! Clinical microservices.
-* Read a project's README to learn how to build it, and for service projects, learn about its REST APIs.
+* Read a project's `README.md` to learn how to build it, and for service projects, learn about its REST APIs.
