@@ -67,6 +67,6 @@ Here are hyperlinks to the projects corresponding to each box:
 * [[User agreement schema|https://github.com/eurekaclinical/eurekaclinical-user-agreement-service/blob/master/src/main/resources/changelog-master.xml]]
 * [[i2b2 integration schema|https://github.com/eurekaclinical/eurekaclinical-i2b2 integration-service/blob/master/src/main/resources/changelog-master.xml]]
 * [[PM schema|https://www.i2b2.org/software/files/PDF/current/Project_Management_Design.pdf]]
-* [[Hive schema|http://community.i2b2.org/wiki/display/OMOP/Update+DB+Lookup+Tables]]
+* Hive schema: there is one "lookup" table per cell, and each is described in the corresponding cell's documentation (`CRC_DB_LOOKUP`, `ONT_DB_LOOKUP`, etc.)
 * [[Metadata schema|https://www.i2b2.org/software/files/PDF/current/Ontology_Design.pdf]]
 * [[CRC schema|https://www.i2b2.org/software/files/PDF/current/CRC_Design.pdf]]
