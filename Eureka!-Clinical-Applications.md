@@ -70,3 +70,10 @@ Here are hyperlinks to the projects corresponding to each box:
 * Hive schema: there is one "lookup" table per cell, and each is described in the corresponding cell's documentation (`CRC_DB_LOOKUP`, `ONT_DB_LOOKUP`, etc.)
 * [[Metadata schema|https://www.i2b2.org/software/files/PDF/current/Ontology_Design.pdf]]
 * [[CRC schema|https://www.i2b2.org/software/files/PDF/current/CRC_Design.pdf]]
+
+#### APIs (in green)
+* [[ec-user-agreement API|https://github.com/eurekaclinical/eurekaclinical-user-agreement-service/blob/master/README.md]]
+* [[ec-i2b2-integration API|https://github.com/eurekaclinical/eurekaclinical-i2b2-integration-service/blob/master/README.md]]
+* [[i2b2 PM API|https://www.i2b2.org/software/files/PDF/current/Project_Management_Messaging.pdf]]
+* [[i2b2 Ont API|https://www.i2b2.org/software/files/PDF/current/Ontology_Messaging.pdf]]
+* [[i2b2 CRC API|https://www.i2b2.org/software/files/PDF/current/CRC_Messaging.pdf]]
