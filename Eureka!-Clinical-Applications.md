@@ -6,5 +6,3 @@ Eureka! Clinical Analytics provides tools for electronic health record (EHR) phe
 
 # Eureka! Clinical Integrated i2b2
 This customized version of i2b2 1.7.05 supports login using enterprise authentication systems such as CAS, LDAP and Shibboleth, and it provides for a fully automated user registration process that may include presenting the user with a data use agreement. It is deployed at Emory University for its i2b2 cohort discovery service.
-
-## Architecture
