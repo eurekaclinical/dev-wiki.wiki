@@ -81,6 +81,6 @@ Here are hyperlinks to the projects corresponding to each box:
 #### Services (in green)
 * [[ec-user-agreement-service|https://github.com/eurekaclinical/eurekaclinical-user-agreement-service]]
 * [[ec-i2b2-integration-service|https://github.com/eurekaclinical/eurekaclinical-i2b2-integration-service]]
-* [[i2b2 PM API|https://www.i2b2.org/software/files/PDF/current/Project_Management_Architecture.pdf]]
-* [[i2b2 Ont API|https://www.i2b2.org/software/files/PDF/current/Ontology_Architecture.pdf]]
-* [[i2b2 CRC API|https://www.i2b2.org/software/files/PDF/current/CRC_Architecture.pdf]]
+* [[i2b2 PM cell|https://www.i2b2.org/software/files/PDF/current/Project_Management_Architecture.pdf]]
+* [[i2b2 Ont cell |https://www.i2b2.org/software/files/PDF/current/Ontology_Architecture.pdf]]
+* [[i2b2 CRC cell |https://www.i2b2.org/software/files/PDF/current/CRC_Architecture.pdf]]
