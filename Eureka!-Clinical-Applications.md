@@ -79,6 +79,7 @@ Here are hyperlinks to the projects corresponding to each box:
 * [[i2b2 Ont API|https://www.i2b2.org/software/files/PDF/current/Ontology_Messaging.pdf]]
 * [[i2b2 CRC API|https://www.i2b2.org/software/files/PDF/current/CRC_Messaging.pdf]]
 * [[i2b2 IM cell |https://www.i2b2.org/software/files/PDF/current/IM_Messaging.pdf]]
+* [[i2b2 FR cell |https://www.i2b2.org/software/files/PDF/current/FR_Messaging.pdf]]
 
 #### Services (in green)
 * [[ec-user-agreement-service|https://github.com/eurekaclinical/eurekaclinical-user-agreement-service]]
@@ -87,6 +88,7 @@ Here are hyperlinks to the projects corresponding to each box:
 * [[i2b2 Ont cell |https://www.i2b2.org/software/files/PDF/current/Ontology_Architecture.pdf]]
 * [[i2b2 CRC cell |https://www.i2b2.org/software/files/PDF/current/CRC_Architecture.pdf]]
 * [[i2b2 IM cell |https://www.i2b2.org/software/files/PDF/current/IM_Architecture.pdf]]
+* [[i2b2 FR cell |https://www.i2b2.org/software/files/PDF/current/FR_Architecture.pdf]]
 
 #### Authentication (in white)
 In many cases, deployments of Integrated i2b2 will want to delegate authentication to a site's Shibboleth provider. Because Shibboleth supports the CAS version 2 protocol, Integrated i2b2 can be integrated with Shibboleth easily.
