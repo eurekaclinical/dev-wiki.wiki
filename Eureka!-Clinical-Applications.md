@@ -84,3 +84,12 @@ Here are hyperlinks to the projects corresponding to each box:
 * [[i2b2 PM cell|https://www.i2b2.org/software/files/PDF/current/Project_Management_Architecture.pdf]]
 * [[i2b2 Ont cell |https://www.i2b2.org/software/files/PDF/current/Ontology_Architecture.pdf]]
 * [[i2b2 CRC cell |https://www.i2b2.org/software/files/PDF/current/CRC_Architecture.pdf]]
+
+#### Webapp proxies (in dark blue)
+* [[ec-user-agreement-webapp proxy|https://github.com/eurekaclinical/eurekaclinical-user-agreement-webapp]]
+* [[ec-i2b2-integration-webapp proxy|https://github.com/eurekaclinical/eurekaclinical-i2b2-integration-webapp]]
+* [[i2b2 services proxy|http://community.i2b2.org/wiki/display/webclient/i2b2+Web+Client+Documentation]]
+
+#### Web clients (in purple)
+* [[i2b2 web client|http://community.i2b2.org/wiki/display/webclient/i2b2+Web+Client+Documentation]]
+* [[i2b2 admin client|https://www.i2b2.org/software/files/PDF/current/FR_Installation_Guide.pdf]]
