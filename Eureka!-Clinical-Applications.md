@@ -63,3 +63,10 @@ The diagram below illustrates how Eureka! Clinical components are composed to fo
 ### Components
 Here are hyperlinks to the projects corresponding to each box:
 
+#### Database schema (in red)
+* [[User agreement schema|https://github.com/eurekaclinical/eurekaclinical-user-agreement-service/blob/master/src/main/resources/changelog-master.xml]]
+* [[i2b2 integration schema|https://github.com/eurekaclinical/eurekaclinical-i2b2 integration-service/blob/master/src/main/resources/changelog-master.xml]]
+* [[PM schema|https://www.i2b2.org/software/files/PDF/current/Project_Management_Design.pdf]]
+* [[Hive schema|]]
+* [[Metadata schema|https://www.i2b2.org/software/files/PDF/current/Ontology_Design.pdf]]
+* [[CRC schema|https://www.i2b2.org/software/files/PDF/current/CRC_Design.pdf]]
