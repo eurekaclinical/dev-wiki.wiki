@@ -12,10 +12,10 @@ We use the default maven project structure.
 Configure a global .gitignore to ignore any IDE-specific files or other files that are specific to your machine. While each project has its own .gitignore, we reserve it just for byproducts of the maven build process.
 
 # Unit tests
-* Unit tests must be completely self-contained. They must not require any external servers like database servers.
+* Unit tests must be completely self-contained. Never make a unit test depend on external servers like database servers.
 * If unit tests create temporary files, the temporary files must go in the operating system's standard temp directory.
 * Any temporary files must be cleaned up properly.
-* Unit tests should avoid putting multiple assertions within a single test. Ideally, there will be one assertion per test.
+* Avoid putting multiple assertions within a single test. Ideally, there will be one assertion per test.
 * Unit tests involving data must do true data comparisons. They must not compare counts of records, which are hard to interpret when the actual counts are different from the expected counts, and are hard to update when the expected counts should change. For example, for Java code, use DbUnit.
 
 # Project dependencies
