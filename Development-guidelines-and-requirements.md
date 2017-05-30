@@ -13,10 +13,10 @@ Configure a global .gitignore to ignore any IDE-specific files or other files th
 
 # Unit tests
 * Unit tests must be completely self-contained. Never make a unit test depend on external servers like database servers.
-* If unit tests create temporary files, the temporary files must go in the operating system's standard temp directory.
-* Any temporary files must be cleaned up properly.
+* If unit tests create temporary files, the temporary files must go in the operating system's standard temp directory. Any temporary files must be cleaned up properly.
+* Unit tests must never create files within the source tree.
 * Avoid putting multiple assertions within a single test. Ideally, there will be one assertion per test.
-* Unit tests involving data must do true data comparisons. They must not compare counts of records, which are hard to interpret when the actual counts are different from the expected counts, and are hard to update when the expected counts should change. For example, for Java code, use DbUnit.
+* Unit tests involving data must do true data comparisons. They must not compare counts of records, which are difficult to interpret when the actual counts are different from the expected counts, and are hard to update when the expected counts should change. For example, for Java code, use DbUnit.
 
 # Project dependencies
 * Always use exact version numbers for dependencies. Never configure build tools to update to new versions automatically, including patch releases. 
