@@ -17,3 +17,6 @@ Configure a global .gitignore to ignore any IDE-specific files or other files th
 * Any temporary files must be cleaned up properly.
 * Unit tests should avoid putting multiple assertions within a single test. Ideally, there will be one assertion per test.
 * Unit tests involving data must do true data comparisons. They must not compare counts of records, which are hard to interpret when the actual counts are different from the expected counts, and are hard to update when the expected counts should change. For example, for Java code, use DbUnit.
+
+# Project dependencies
+* Always use exact version numbers for dependencies. Never configure build tools to update to new versions automatically, including patch releases. 
