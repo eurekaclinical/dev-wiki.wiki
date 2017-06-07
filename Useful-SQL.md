@@ -1,3 +1,9 @@
+# Connecting to an Oracle database by service name from the command line
+This can be surprisingly difficult to do. The trick can often be `\"` in the right places, such as:
+```
+sqlplus username@\"hostname:port/service_name\"
+```
+
 # Track rollback progress
 
 ## Oracle
