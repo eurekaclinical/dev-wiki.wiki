@@ -1,5 +1,5 @@
 # Connecting to an Oracle database by service name from the command line
-This can be surprisingly difficult to do. The trick can often be `\"` in the right places, such as:
+This can be surprisingly difficult to do when there is no tnsnames.ora setup. The trick can often be placing `\"` strategically, such as:
 ```
 sqlplus username@\"hostname:port/service_name\"
 ```
