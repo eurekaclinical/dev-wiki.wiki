@@ -8,3 +8,4 @@ We maintain patches for the i2b2 PM cell and the i2b2 web client. We employ the 
 7) Invoke `git pull` to merge the two branches.
 8) If the previous 2 steps were successful, Git applied the local patches to the new version of the software successfully.
 9) If there were conflicts, you will need to resolve them.
+10) Create a new alpha or beta release of the patched software by creating a new tag. Each repo has its own naming convention -- follow it.
