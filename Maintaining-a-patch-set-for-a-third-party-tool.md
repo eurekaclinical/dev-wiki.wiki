@@ -6,5 +6,5 @@ We maintain patches for the i2b2 PM cell and the i2b2 web client. We employ the 
 5) Checkout the master branch.
 6) Rebase on the upstream-releases branch with `git rebase upstream-releases`.
 7) Invoke `git pull` to merge the two branches.
-8) If the previous 2 steps were successful, Git re-applied the local patches to the new version of the software successfully.
+8) If the previous 2 steps were successful, Git applied the local patches to the new version of the software successfully.
 9) If there were conflicts, you will need to resolve them.
