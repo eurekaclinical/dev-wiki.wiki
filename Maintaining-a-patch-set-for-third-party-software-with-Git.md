@@ -1,5 +1,5 @@
 We maintain patches for the i2b2 PM cell and the i2b2 web client. We employ the following Git-based process for re-integrating our patches with a new release of i2b2:
-1) Create an upstream-releases branch that starts at the commit just prior to the patches.
+1) Create an upstream-releases branch that starts at the commit just prior to the patches. If you are maintaining two copies of the repository, one in eurekaclinical and the other in your personal GitHub account, call the personal version `upstream-releases` and the eurekaclinical version `upstream-upstream-releases`.
 2) In the upstream-releases branch, replace the contents of the repo with the new version of the i2b2 software (except for the .gitignore). If you were successful, Git should show the diff between the old and new versions of the software as uncommitted changes. Review the changes to determine if any changes are likely to conflict with the patches.
 3) Commit the changes. The commit message should indicate the new version of the third-party software.
 4) Tag the commit above with the new version of the software. Each repo has its own naming convention -- follow it.
