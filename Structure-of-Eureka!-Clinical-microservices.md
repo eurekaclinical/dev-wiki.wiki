@@ -18,9 +18,9 @@ In the text below, when you see `<name>`, replace with the microservice name in 
 # Projects that compose a microservice
 Eureka! Clinical microservices are split into up to three components, each a separate project:
 
-* `eurekaclinical-<name>-service`: the REST services that the microservice provides. `service` identifies the project as providing REST APIs.
-* `eurekaclinical-<name>-webapp`: any user-facing web pages that the microservice provides, and a proxy servlet that provides access to any REST APIs that the webapp calls. `webapp` identifies the project as providing web pages. You would only implement the webapp if it makes sense for the microservice to have its own web application. Otherwise, the microservice might be called only by some other microservice's webapp.
-* `eurekaclinical-<name>-client`: POJOs that correspond to the JSON objects that are specified by the REST APIs, and client classes that provide a simple way for Java programs to access the REST APIs provided by the microservice. `client` identifies the project as providing REST API clients and communication objects. Client projects should have minimal additional dependencies so as to have minimal impact on projects that depend on them.
+* `eurekaclinical-<name>-service`: the REST services that the microservice provides. The `service` suffix identifies the project as providing REST APIs.
+* `eurekaclinical-<name>-webapp`: any user-facing web pages that the microservice provides, and a proxy servlet that provides access to any REST APIs that the webapp calls. The `webapp` suffix identifies the project as providing web pages. You would only implement the webapp if it makes sense for the microservice to have its own web application. Otherwise, the microservice might be called only by some other microservice's webapp.
+* `eurekaclinical-<name>-client`: POJOs that correspond to the JSON objects that are specified by the REST APIs, and client classes that provide a simple way for Java programs to access the REST APIs provided by the microservice. The `client` suffix identifies the project as providing REST API clients and communication objects. Client projects should have minimal additional dependencies so as to have minimal impact on projects that depend on them.
 
 Microservices in which the service and webapp components need to share code may have a fourth component, `eurekaclinical-<name>-common`, for shared code.
 
