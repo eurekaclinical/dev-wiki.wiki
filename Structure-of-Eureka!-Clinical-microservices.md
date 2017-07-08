@@ -352,7 +352,7 @@ We put JPA entities in the microservice's service project in the package `org.eu
 # REST resources
 We put REST resources in the microservice's service project in the package `org.eurekaclinical.<name>.service.resource`.
 
-Eureka! Clinical REST resources accept and return JSON. We put the REST communication objects in a separate `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client.comm` package, and we make the service project depend on the client project.
+Eureka! Clinical REST resources accept and return JSON. We put the REST communication objects in the `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client.comm` package, and we make the service project depend on the client project.
 
 # REST clients
 We implement two Java classes for other projects to call a service's REST APIs. The classes go in the `eurekaclinical-<name>-client` project in the `org.eurekaclinical.<name>.client` package. Both classes extend `org.eurekaclinical.common.comm.clients.EurekaClinicalClient`. The classes are:
