@@ -6,6 +6,7 @@ If you have cloned a Eureka! Clinical project from GitHub and just want to build
 # Contributing to our projects
 If you want to contribute to Eureka! Clinical projects, also take a look at the following:
 * Learn about how we structure our projects at [[Structure of Eureka! Clinical microservices|Structure of Eureka! Clinical microservices]].
+* Learn how we architect applications at [[Architecture of applications built with Eureka! Clinical microservices|Architecture of applications built with Eureka! Clinical microservices]].
 * Read the [[Eureka! Clinical microservice specification|Eureka! Clinical microservice specification]]. 
 * Check out our pages describing our software development processes
   * [[Creating and forking projects|Creating and forking projects]]
