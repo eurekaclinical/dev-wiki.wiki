@@ -16,12 +16,13 @@ Microservices are named with dashes between words.
 In the text below, when you see `<name>`, replace with the microservice name in all-lowercase. When you see `<Name>`, replace with the same name but with dashes omitted and words in camel case.
 
 # Projects that compose a microservice
-Eureka! Clinical microservices are split in up to four components, each a separate project:
+Eureka! Clinical microservices are split in up to three components, each a separate project:
 
 * `eurekaclinical-<name>-service`: the REST services that the microservice provides. `service` identifies the project as providing REST APIs.
 * `eurekaclinical-<name>-webapp`: any user-facing web pages that the microservice provides, and a proxy servlet that provides access to any REST APIs that the webapp calls. `webapp` identifies the project as providing web pages.
-* `eurekaclinical-<name>-common`: any common code that the webapp and the service projects share. `common` identifies the project as providing common code.
 * `eurekaclinical-<name>-client`: POJOs that correspond to the JSON objects that are specified by the REST APIs, and client classes that provide a simple way for Java programs to access the REST APIs provided by the microservice. `client` identifies the project as providing REST API clients and communication objects. Client projects should have minimal additional dependencies so as to have minimal impact on projects that depend on them.
+
+Microservices in which the service and webapp components need to share code may have a fourth component, `eurekaclinical-<name>-common`, for shared code.
 
 # Version control
 We use GitHub for version control and code reviews, and to make our projects available to the public.
