@@ -8,7 +8,7 @@ We provide maven archetypes to build the three primary components of most Eureka
 * Client archetype: https://github.com/eurekaclinical/eurekaclinical-client-archetype
 * Webapp archetype: https://github.com/eurekaclinical/eurekaclinical-webapp-archetype
 
-They will auto-create projects that follow the conventions described below.
+They will auto-create projects that follow the conventions described below. The archetypes must be used in order: first the service archetype, then the client archetype, and finally the webapp archetype.
 
 # Microservice naming
 Microservices are named in all-lowercase with dashes between words.
