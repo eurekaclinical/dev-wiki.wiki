@@ -45,7 +45,7 @@ Where possible, instead of accessing these components directly, we call them thr
 * JSR-330 (standard @Inject and @Provider annotations)
 
 # Build system
-We use the maven build system and provide various dependencies and parent poms to allow easy setup of a project. We use maven to deploy releases to Maven central, which our Ansible provisioning scripts uses during the installation process. Maven central places requirements on what must be in the pom (or one of its parent poms). The following pom will set everything up correctly:
+We use the maven build system and provide various dependencies and parent poms to allow easy setup of a project. We use maven to deploy releases to Maven Central, which our Ansible provisioning scripts use during the installation process. Maven Central places requirements on what must be in the pom (or one of its parent poms). The following pom will set everything up correctly:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
