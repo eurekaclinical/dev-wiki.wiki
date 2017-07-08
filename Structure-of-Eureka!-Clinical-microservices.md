@@ -2,7 +2,7 @@
 
 We implement Eureka! Clinical microservices in Java. We support JDK 8 only.
 
-We provide maven archetypes to build the three primary components of most Eureka! Clinical microservices, the service, the client, and the webapp. For details on how to use them, see the README.md file for the following projects:
+We provide maven archetypes to build three components of most Eureka! Clinical microservices, the service, the client, and the webapp. For details on how to use them, see the README.md file for the following projects:
 
 * Service archetype: https://github.com/eurekaclinical/eurekaclinical-service-archetype
 * Client archetype: https://github.com/eurekaclinical/eurekaclinical-client-archetype
