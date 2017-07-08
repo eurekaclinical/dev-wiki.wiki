@@ -260,7 +260,7 @@ public class ServletModule extends AbstractAuthorizingJerseyServletModuleWithPer
 
     private static final String PACKAGE_NAMES = "org.eurekaclinical.<name>.service.resource";
 
-    public UserAgreementServletModule(<properties class> inProperties) {
+    public ServletModule(<properties class> inProperties) {
         super(inProperties, PACKAGE_NAMES);
     }
 
@@ -321,7 +321,7 @@ import com.google.inject.Module;
 import com.google.inject.persist.jpa.JpaPersistModule;
 import com.google.inject.servlet.GuiceServletContextListener;
 
-public class UserAgreementContextListener extends GuiceServletContextListener {
+public class ContextListener extends GuiceServletContextListener {
 
     private static final String JPA_UNIT = "<name>-service-jpa-unit";
     private final <Name>ServiceProperties properties = new <Name>ServiceProperties();
@@ -377,7 +377,7 @@ The database schema that is used by the service is specified as a liquibase chan
 
 # Persistence unit specification
 
-Here is a template for the persistence unit specification file. Its path must be `src/main/resources/META-INF/persistence.xml`. Note that it specifies the data source name using the `EurekaClinical<Name>Service` convention with the service's name in camel case, it sets the `hibernate.id.new_generator_mappings` property to `true`, and it sets the `hibernate.hbm2ddl.auto` property to `auto`.
+Here is a template for the persistence unit specification file. Its path must be `src/main/resources/META-INF/persistence.xml`. Note that it specifies the data source name using the `EurekaClinical<Name>Service` convention with the service's name in camel case, it sets the `hibernate.id.new_generator_mappings` property to `true`, and it sets the `hibernate.hbm2ddl.auto` property to `validate`.
 
 ```
 <persistence version="2.0" 
