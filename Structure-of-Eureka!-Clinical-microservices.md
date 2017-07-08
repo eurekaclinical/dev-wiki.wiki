@@ -11,9 +11,9 @@ We provide maven archetypes to build the three primary components of most Eureka
 They will auto-create projects that follow the conventions described below. The archetypes must be used in order: first the service archetype, then the client archetype, and finally the webapp archetype.
 
 # Microservice naming
-Microservices are named in all-lowercase with dashes between words.
+Microservices are named with dashes between words.
 
-In the text below, when you see `<name>`, replace with the microservice name. When you see `<Name>`, replace with the same name but with dashes omitted and words in camel case.
+In the text below, when you see `<name>`, replace with the microservice name in all-lowercase. When you see `<Name>`, replace with the same name but with dashes omitted and words in camel case.
 
 # Projects that compose a microservice
 Eureka! Clinical microservices are split in up to four components, each a separate project:
