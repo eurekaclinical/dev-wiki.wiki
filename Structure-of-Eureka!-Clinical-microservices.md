@@ -320,20 +320,16 @@ public class ContextListener extends GuiceServletContextListener {
 
     private static final String JPA_UNIT = "<name>-service-jpa-unit";
     private final <Name>ServiceProperties properties = new <Name>ServiceProperties();
-    private InjectorSupport injectorSupport;
 
     @Override
     protected Injector getInjector() {
-        if (this.injectorSupport == null) {
-            this.injectorSupport = new InjectorSupport(
-                    new Module[]{
-                        new AppModule(),
-                        new ServletModule(this.properties),
-                        new JpaPersistModule(JPA_UNIT)
-                    },
-                    this.properties);
-        }
-        return this.injectorSupport.getInjector();
+        return new InjectorSupport(
+                new Module[]{
+                    new AppModule(),
+                    new ServletModule(this.properties),
+                    new JpaPersistModule(JPA_UNIT)
+                },
+                this.properties).getInjector();
     }
 }
 ```
