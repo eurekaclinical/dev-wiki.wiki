@@ -286,16 +286,14 @@ import javax.servlet.ServletContextEvent;
 public class ContextListener extends GuiceServletContextListener {
 
     private final <Name>WebappProperties properties = new <Name>WebappProperties();    
-    private Injector injector;
 
     @Override
     protected Injector getInjector() {
-        this.injector = new InjectorSupport(
+        return new InjectorSupport(
                 new Module[]{
                     new AppModule(this.properties),
                     new ServletModule(this.properties)},
                 this.properties).getInjector();
-        return this.injector;
     }
 
     @Override
