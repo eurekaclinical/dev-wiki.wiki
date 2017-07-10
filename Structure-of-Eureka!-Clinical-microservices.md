@@ -281,6 +281,7 @@ import com.google.inject.Injector;
 import com.google.inject.Module;
 import com.google.inject.servlet.GuiceServletContextListener;
 import javax.servlet.ServletContextEvent;
+//import a Client class that extends org.eurekaclinical.common.comm.clients.EurekaClinicalClient
 ...
 public class ContextListener extends GuiceServletContextListener {
 
@@ -300,44 +301,12 @@ public class ContextListener extends GuiceServletContextListener {
     @Override
     public void contextInitialized(ServletContextEvent servletContextEvent) {
         super.contextInitialized(servletContextEvent);
-        servletContextEvent.getServletContext().addListener(this.injector.getInstance(ClientSessionListener.class));
+        servletContextEvent.getServletContext().addListener(new ClientSessionListener(Client.class));
     }
 }
 ```
 
-The getInjector method creates the AppModule and the ServletModule, and it creates the Guice injector. The contextInitialized method adds a listener for managing the lifecycle of the client, which is session-scoped. The ClientSessionListener class looks like the following:
-```
-import com.google.inject.ConfigurationException;
-import com.google.inject.Inject;
-import com.google.inject.Injector;
-import javax.servlet.http.HttpSessionEvent;
-import javax.servlet.http.HttpSessionListener;
-import org.eurekaclinical.<microservicename>.client.Client;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-public class ClientSessionListener implements HttpSessionListener {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(ClientSessionListener.class);
-
-    @Inject
-    private Injector injector;
-
-    @Override
-    public void sessionCreated(HttpSessionEvent hse) {
-        LOGGER.info("Creating session for " + hse.getSession().getServletContext().getContextPath());
-    }
-
-    @Override
-    public void sessionDestroyed(HttpSessionEvent hse) {
-        LOGGER.info("Destroying session for " + hse.getSession().getServletContext().getContextPath());
-        try {
-            this.injector.getInstance(Client.class).close();
-        } catch (ConfigurationException ce) {
-        }
-    }
-}
-```
+The getInjector method creates the AppModule and the ServletModule, and it creates the Guice injector. The contextInitialized method adds a listener to manage the lifecycle of each EurekaClinicalClient that the webapp will access. 
 
 ### Services
 The listener for services is a little different in that it sets up JPA persistence for the REST resources:
