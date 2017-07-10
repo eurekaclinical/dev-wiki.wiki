@@ -318,7 +318,7 @@ import com.google.inject.servlet.GuiceServletContextListener;
 
 public class ContextListener extends GuiceServletContextListener {
 
-    private static final String JPA_UNIT = "<name>-service-jpa-unit";
+    private static final String JPA_UNIT = "service-jpa-unit";
     private final <Name>ServiceProperties properties = new <Name>ServiceProperties();
 
     @Override
