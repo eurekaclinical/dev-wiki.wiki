@@ -284,27 +284,23 @@ import javax.servlet.ServletContextEvent;
 ...
 public class ContextListener extends GuiceServletContextListener {
 
-    private final <Name>WebappProperties properties = new <Name>WebappProperties();
-    private InjectorSupport injectorSupport;
-    private EurekaClinical<Name>ProxyClient client = new EurekaClinical<Name>ProxyClient(this.properties.getServiceUrl());
-    
+    private final <Name>WebappProperties properties = new <Name>WebappProperties();    
+    private Injector injector;
+
     @Override
     protected Injector getInjector() {
-        if (this.injectorSupport == null) {
-            this.injectorSupport = new InjectorSupport(
-                    new Module[]{
-                        new AppModule(this.properties, client),
-                        new ServletModule(this.properties),
-                    },
-                    this.properties);
-        }
-        return this.injectorSupport.getInjector();
+        this.injector = new InjectorSupport(
+                new Module[]{
+                    new AppModule(this.properties),
+                    new ServletModule(this.properties)},
+                this.properties).getInjector();
+        return this.injector;
     }
 
     @Override
-    public void contextDestroyed(ServletContextEvent servletContextEvent) {
-        super.contextDestroyed(servletContextEvent);
-        this.client.close();
+    public void contextInitialized(ServletContextEvent servletContextEvent) {
+        super.contextInitialized(servletContextEvent);
+        servletContextEvent.getServletContext().addListener(this.injector.getInstance(ClientSessionListener.class));
     }
 }
 ```
