@@ -65,7 +65,7 @@ We use the maven build system and provide various dependencies and parent poms t
     <parent>
         <groupId>org.eurekaclinical</groupId>
         <artifactId>eurekaclinical-parent-standard-deps</artifactId>
-        <version>1</version>
+        <version>2-Beta-4</version>
     </parent>
 
     <url>https://github.com/eurekaclinical/<artifact id>.git</url>
@@ -83,7 +83,7 @@ We use the maven build system and provide various dependencies and parent poms t
     </issueManagement>
     
     <properties>
-        <eurekaclinical-common-version>2.0-Alpha-9</eurekaclinical-common-version>
+        <eurekaclinical-common-version>2.0-Alpha-28</eurekaclinical-common-version>
     </properties>
 	
     <build>
