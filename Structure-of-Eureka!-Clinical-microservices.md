@@ -180,6 +180,8 @@ Typical webapps will bind the following at a minimum:
 import org.eurekaclinical.common.comm.clients.RouterTable;
 import org.eurekaclinical.standardapis.props.CasEurekaClinicalProperties;
 import org.eurekaclinical.<name>.client.Client;
+
+import com.google.inject.servlet.SessionScoped;
 ...
 public AppModule(<webapp application properties type> inProperties, <client for the corresponding service> inClient) {
     this.properties = inProperties;
@@ -188,7 +190,7 @@ public AppModule(<webapp application properties type> inProperties, <client for 
 ...
 bind(RouterTable.class).to(<webapp-specific implementation of RouterTable.class); //for specifying how to route REST calls
 bind(CasEurekaClinicalProperties.class).toInstance(this.properties); //for specifying application properties
-bind(Client.class).toInstance(this.client); //for calling the corresponding service
+bind(Client.class).toInstance(this.client).in(SessionScoped.class); //for calling the corresponding service
 ```
 
 ### Service bindings
