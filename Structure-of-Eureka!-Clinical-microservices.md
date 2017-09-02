@@ -34,8 +34,8 @@ The latest changes go into the `master` branch of both repositories. Once there 
 # Framework
 We compose our own framework using the following best of breed components:
 * Google Guice 3.0 (dependency injection)
-* Jersey 1.17.1 (REST)
-* Hibernate 5.0.6.Final (object-relational mapping)
+* Jersey 1.19.4 (REST)
+* Hibernate 5.0.12.Final (object-relational mapping)
 * Tomcat 7
 
 Where possible, instead of accessing these components directly, we call them through the following standard APIs:
