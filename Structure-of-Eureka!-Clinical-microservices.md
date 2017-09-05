@@ -279,6 +279,7 @@ For a webapp, it must contain the following at a minimum:
 
 ```
 import org.eurekaclinical.common.config.InjectorSupport;
+import org.eurekaclinical.common.config.ClientSessionListener;
 import com.google.inject.Injector;
 import com.google.inject.Module;
 import com.google.inject.servlet.GuiceServletContextListener;
