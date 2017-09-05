@@ -193,6 +193,8 @@ bind(CasEurekaClinicalProperties.class).toInstance(this.properties); //for speci
 bind(Client.class).toInstance(this.client).in(SessionScoped.class); //for calling the corresponding service
 ```
 
+Note that the client class must be bound to session scope. The ContextListener instance below sets up a session listener to manage the client's lifecycle.
+
 ### Service bindings
 Typical services will bind the following at a minimum:
 
