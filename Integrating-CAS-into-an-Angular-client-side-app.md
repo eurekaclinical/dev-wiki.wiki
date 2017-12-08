@@ -7,4 +7,5 @@ In Eureka! Clinical, every client-side application in the Eureka! Clinical archi
 # The Details
 1. When the user goes to the client-side application, call the API gateway's `/proxy-resource/users/me` endpoint. When the user is not authenticated, this will return a 400 status code. When the user is authenticated, it will return the user's profile with a 200 status code.
 2. If a 400 is returned, show the user a Login link on the right side of the menu bar at the top of the screen. If the user's profile is returned, show the user's name and the user submenu.
-3. Create the Login link to navigate to the API gateway's `/protected/login` URL. Add a query parameter, `webclient`, and 
+3. Create the Login link to navigate to the API gateway's `/protected/login` URL with a query parameter, `webclient`, that passes the client side application's URL.
+4. After successful authentication, the `/protected/login` page will redirect the user back to the given webclient URL.
