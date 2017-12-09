@@ -148,11 +148,11 @@ The webapp is an optional component of a microservice and serves web pages. It c
 
 * `/protected/login`: triggers a redirect to CAS according to the CAS version 2 protocol. When CAS redirects back to the the webapp, the webapp should create its own session and pass the session id back to the client as a cookie. Implementing this call is not necessary if the user workflow is such that the user will always be logged into CAS by the time they access the webapp.
 
-* `/logout`: destroys the webapp's session, and triggers a redirect either to the CAS logout URL or to any specified URL (will not log the user out of CAS). Implementing this call is not necessary if the user workflow is such that the user will never log out through this webapp.
-
 * `/protected/get-session`: assuming the user already has an active CAS session, this call gets a session for this webapp, creating one if necessary. This call returns a cookie containing the session's unique identifier.
 
-* `/destroy-session`: destroys any active session for this webapp.
+* `/destroy-session`: destroys the webapp's session and optionally forwards to a given JSP page. This call does not log the user out of CAS.
+
+* `/logout`: destroys the webapp's session and triggers a redirect to the CAS logout URL.
 
 # Standard behaviors
 Eureka! Clinical provides a set of standard behaviors that should always be implemented using the same REST APIs. They are:
