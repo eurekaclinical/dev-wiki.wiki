@@ -146,7 +146,7 @@ The webapp is an optional component of a microservice and serves web pages. It c
 * `/protected`: Pages that are protected by CAS must have a path that is prefixed with `/protected`, followed by a forward slash, followed by any other subdirectories, and finally the name of the page.
 * `/proxy-resource`: the part of the URL following `/proxy-resource` is passed to a proxy, which forwards it onto a REST service.
 
-* `/protected/login`: triggers a redirect to CAS according to the CAS version 2 protocol. When CAS redirects back to the the webapp, the webapp should create its own session and pass the session id back to the client as a cookie. Implementing this call is not necessary if the user workflow is such that the user will always be logged into CAS by the time they access the webapp.
+* `/protected/login`: triggers a redirect to CAS according to the CAS version 2 protocol. When CAS redirects back to the the webapp, the webapp should create its own session and pass the session id back to the client as a cookie.
 
 * `/protected/get-session`: assuming the user already has an active CAS session, this call gets a session for this webapp, creating one if necessary. This call returns a cookie containing the session's unique identifier.
 
