@@ -11,6 +11,11 @@ We use the default maven project structure.
 # .gitignore
 Configure a global .gitignore to ignore any IDE-specific files or other files that are specific to your machine. While each project has its own .gitignore, we reserve it just for byproducts of the maven build process.
 
+For example, you might create the file at ~/.gitignore_global and add some rules to it. Run the following command in your terminal:
+```
+git config --global core.excludesfile ~/.gitignore_global
+```
+
 # Unit tests
 * Unit tests must be completely self-contained. Never make a unit test depend on external servers like database servers.
 * If unit tests create temporary files, the temporary files must go in the operating system's standard temp directory. Any temporary files must be cleaned up properly.
