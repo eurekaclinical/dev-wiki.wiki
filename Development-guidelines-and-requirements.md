@@ -7,9 +7,9 @@
 * We follow typical Java code style conventions. Sun used to maintain a style guide, now found at http://www.oracle.com/technetwork/java/javase/documentation/codeconvtoc-136057.html.
 
 # Git configuration
-* Set your commit email address. To set it globally for all repositories, use `git config --global user.email "email@example.com"`. To set it for a single respiratory, set the current working directory to the local repository, and type `git config user.email "email@example.com"`.
+* Set your commit email address. To set it globally for all repositories, run the following command in your terminal: `git config --global user.email "email@example.com"`. To set it for a single respiratory, set the current working directory to the local repository in your terminal, and type `git config user.email "email@example.com"`.
 * Configure a global .gitignore to ignore any IDE-specific files or other files that are specific to your machine. While each project has its own .gitignore, we reserve it just for byproducts of the maven build process. For example, you might create the file at ~/.gitignore_global and add some rules to it. Run the following command in your terminal: `git config --global core.excludesfile ~/.gitignore_global`
-* If you are developing on Windows, ensure that Git does not add any CRLF line endings. To set this globally, type `git config --global core.autocrlf false`. To set this for a single repository, set the current working directory to the local repository, and type `git config core.autocrlf false`.
+* If you are developing on Windows, ensure that Git does not add any CRLF line endings. To set this globally, type  the following in your terminal: `git config --global core.autocrlf false`. To set this for a single repository, set the current working directory to the local repository in your terminal, and type `git config core.autocrlf false`.
 
 # Java project structure
 We use the default maven project structure. Additionally, we have created three maven archetypes for three common Eureka! Clinical project types: eurekaclinical-client-archetype for REST API clients, eurekaclinical-webapp-archetype for API gateways, and eurekaclinical-service-archetype for REST API services.
