@@ -3,7 +3,7 @@
 
 # Java code formatting
 * Configure indentation in your code editor to convert tabs to spaces, 4 spaces per tab. The one exception is the eureka project, which for historical reasons uses actual tabs for indentation.
-* Configure your code editor and Git to use Unix line endings only (`\n`).
+* Configure your code editor and Git to use Unix line endings only (`\n`). See Git configuration below for instructions on how to configure Git.
 * We follow typical Java code style conventions. Sun used to maintain a style guide, now found at http://www.oracle.com/technetwork/java/javase/documentation/codeconvtoc-136057.html.
 
 # Git configuration
