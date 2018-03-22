@@ -12,7 +12,7 @@
 * If you are developing on Windows, ensure that Git does not add any CRLF line endings. To set this globally, type `git config --global core.autocrlf false`. To set this for a single repository, set the current working directory to the local repository, and type `git config core.autocrlf false`.
 
 # Java project structure
-We use the default maven project structure. Additionally, we have created three maven archetypes for three common Eureka! Clinical project types: eurekaclinical-client-archetype, eurekaclinical-webapp-archetype, and eurekaclinical-service-archetype.
+We use the default maven project structure. Additionally, we have created three maven archetypes for three common Eureka! Clinical project types: eurekaclinical-client-archetype for REST API clients, eurekaclinical-webapp-archetype for API gateways, and eurekaclinical-service-archetype for REST API services.
 
 # Unit tests
 * Unit tests must be completely self-contained. Never make a unit test depend on external servers like database servers.
