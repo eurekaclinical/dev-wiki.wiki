@@ -1,5 +1,10 @@
 Every Eureka! Clinical webclient has a menu in the upper right corner of the screen, named as the user's name. It appears only while the user is logged in. It contains a Link to logout of the application. It also functions as an application switcher, listing other Eureka! Clinical applications that are available.
 
+# Menu appearance
+The menu name should appear in the standard menu bar at the top of the screen, using the same font and background. It should use the fontawesome fa-user icon. It should be styled using the Bootstrap dropdown-toggle class and use default styling otherwise.
+
+The menu contents should be styled using the Bootstrap dropdown-menu class and use default styling otherwise.
+
 # Contents of the user menu
 The menu should first list the available applications in alphabetical order by display name, and then list the Logout link. If there are no available applications, then the menu should only list the Logout link. Similarly, if the registry service is unavailable, the menu should only list the Logout link.
 
@@ -23,8 +28,7 @@ For each component, create a hyperlink as follows:
 * the display name: use the displayName property of the component
 * the icon: use the smallIcon property of the component
 
-If smallIcon is not populated, display the font awesome fa-link icon instead.
+If smallIcon is not populated, display the fontawesome fa-link icon instead.
 
 ## The Logout link
 The logout menu item's link should be obtained from the webclient's configuration file, and the menu item should have the fontawesome fa-sign-out icon.
-
