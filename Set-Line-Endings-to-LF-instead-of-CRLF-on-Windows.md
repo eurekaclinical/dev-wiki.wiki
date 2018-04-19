@@ -2,7 +2,7 @@
 
 ```git config --global core.autocrlf false```
 
-This will ensure all future pull and push will set line endings to lf instead of crlf.   
+This will ensure all future pull and push will set line endings to lf instead of crlf.
 2. To convert the existing files in each of the repos, ensure dos2unix is installed by running:
 sudo apt-get install dos2unix   
 
