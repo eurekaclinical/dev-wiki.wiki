@@ -3,14 +3,14 @@ This will ensure all future pull and push will set line endings to lf instead of
 
 ```git config --global core.autocrlf false```
   
-2. To convert the existing files in each of the repos, ensure dos2unix is installed by running:   
+2. To convert the existing files in each of the repos, open an Ubuntu bash window and ensure dos2unix is installed by running:   
 ```sudo apt-get install dos2unix```     
 
-3. cd to the root of each repo and run the following command to recursively run through the directories and run dos2unix on each of the files: 
+3. In the Ubutu bash window, cd to the root of each repo and run the following command to recursively run through the directories and run dos2unix on each of the files: 
 
 ```find . -type f -print0 | xargs -0 dos2unix```
 
-4. Once the conversion of crlf to lf is complete, run the following to stage the changes: 
+4. Once the conversion of crlf to lf is complete, switch back to git bash, cd to the repo dir and run the following to stage the changes: 
 
 ```git add . -u```
 
