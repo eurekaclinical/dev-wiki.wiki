@@ -25,3 +25,13 @@ git add –u
 git commit –m “changing crlf to lf”
 git push origin master
 ```
+
+# Setting IDE (Eclipse) properties for Windows/Unix new line formatting
+
+Set file encoding to UTF-8 and line-endings for new files to Unix, so that text files are saved in a format that is not specific to the Windows OS and most easily shared across heterogeneous developer desktops:
+```
+Navigate to the Workspace preferences (General:Workspace)
+Change the Text File Encoding to UTF-8
+Change the New Text File Line Delimiter to Other and choose Unix from the pick-list
+```
+Source: [Eclipse and Windows newlines](https://stackoverflow.com/questions/1886185/eclipse-and-windows-newlines)
