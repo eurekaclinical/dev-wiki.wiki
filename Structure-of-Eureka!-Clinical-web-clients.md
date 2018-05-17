@@ -12,3 +12,8 @@ Suppose {{webapp}} is the backend base url
 2. redirect web browser to a configurable SSO (such as CAS) logout url read from config.json.
 
 [Click here for more information about these end points](https://github.com/eurekaclinical/dev-wiki/wiki/Eureka!-Clinical-microservice-specification#special-urls)
+
+# Specifying PKI key and proxy
+Https protocol is used by Eureka! Clinical projects. To enable this, PKI key can be specified for angular development server in package.json file by providing --ssl-key and --ssl-cert options to "ng serve". An example is provided below:
+
+_"start": "node_modules/.bin/ng serve --aot --deploy-url '' --proxy-config proxy.conf.json     --ssl 1 --ssl-key pki/key.pem --ssl-cert pki/cert.pem --open_
