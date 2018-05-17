@@ -1,6 +1,6 @@
 Work in progress
 # Configuring web client
-1. The webclient is configurable through a config.json file. For Angular2, this file is typically saved under assets folder. The webclient makes http call to retrieve this file. Since this call is asynchronous, Promise/Observable needs to be used for calls the need configurable parameters from config.json file.
+The webclient is configurable through a config.json file. For Angular2, this file is typically saved under assets folder. The webclient makes http call to retrieve this file. Since this call is asynchronous, Promise/Observable needs to be used for calls the need configurable parameters from config.json file.
 # Log in process
 Suppose {{webapp}} is the backend base url
 1. Make http call to {{webapp}}/protected/get-session 
