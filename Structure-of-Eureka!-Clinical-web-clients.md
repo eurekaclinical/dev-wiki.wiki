@@ -5,7 +5,10 @@ Suppose {{webapp}} is the backend base url
 1. Make http call to {{webapp}}/protected/get-session 
 2. Make http call to {{webapp}}/proxy-resource/users/me, if the user is logged in this will return user information such as name etc.
 3. Make http call to {{webapp}}/protected/get-session-properties to get session idle time, system will time out if the user is idle for too long.
+
+[Click here for more information about these end points](https://github.com/eurekaclinical/dev-wiki/wiki/Eureka!-Clinical-microservice-specification#special-urls)
 # Log out process
 1. Make http call {{webapp}}/destroy-session
 2. redirect web browser to a configurable SSO (such as CAS) logout url read from config.json.
 
+[Click here for more information about these end points](https://github.com/eurekaclinical/dev-wiki/wiki/Eureka!-Clinical-microservice-specification#special-urls)
