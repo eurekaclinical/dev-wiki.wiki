@@ -29,7 +29,7 @@ We use the maven:release plugin as follows:
 4) Run `mvn release:prepare`. Answer the prompts for the release version number and the next SNAPSHOT release.
 5) Run `mvn release:perform` to publish the release to Maven Central's staging repository (requires login). The artifact will be available in Nexus under "Build Promotion" then "Staging Repositories" on the left-hand side of your browser window.
 6) Inspect the artifact in the staging repository.
-7) After you are satisfied that the artifact is correct, execute `mvn nexus-staging:release` to release it.
+7) Click the Release button at the top of the screen to release it.
 
 The `release:perform` step requires some pre-configuration:
 1) Install and configure Gnu Privacy Guard (GPG) on your workstation.
