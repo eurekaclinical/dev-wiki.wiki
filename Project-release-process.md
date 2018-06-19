@@ -27,7 +27,7 @@ We use the maven:release plugin as follows:
 2) Commit all changes. The process will fail if there is any uncommitted code in your repo.
 3) Run `mvn clean install` to make sure the project builds successfully.
 4) Run `mvn release:prepare`. Answer the prompts for the release version number and the next SNAPSHOT release.
-5) Run `mvn release:perform` to publish the release to Maven Central's [Releases staging repository](https://oss.sonatype.org/service/local/staging/deploy/maven2/) (requires login).
+5) Run `mvn release:perform` to publish the release to Maven Central's staging repository (requires login). The artifact will be available in Nexus under "Build Promotion" then "Staging Repositories" on the left-hand side of your browser window.
 6) Inspect the artifact in the staging repository.
 7) After you are satisfied that the artifact is correct, execute `mvn nexus-staging:release` to release it.
 
